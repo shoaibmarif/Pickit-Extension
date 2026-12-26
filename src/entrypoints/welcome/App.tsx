@@ -1,43 +1,58 @@
+import { useMemo, useState } from 'react';
+import { hexToRgb, hslToRgb, nearestColorName, readableOn, rgbToHex, shades } from '@/core/color';
 import { t } from '@/core/i18n';
 import type { PickMode } from '@/core/messages';
+import { Keys } from '@/ui/components';
 import { useShortcuts, useTheme } from '@/ui/hooks';
-import { Icon, type IconName } from '@/ui/icons';
-import { CreatorCard, SponsorBanner } from '@/ui/sponsor';
+import { CreatorCredit, SponsorCredit } from '@/ui/sponsor';
 
-const steps = (): { icon: IconName; title: string; text: string; shortcut?: PickMode }[] => [
-  {
-    icon: 'pipette',
-    title: t('welcome_step_pick_title'),
-    text: t('welcome_step_pick_text'),
-    shortcut: 'color',
-  },
-  {
-    icon: 'type',
-    title: t('welcome_step_font_title'),
-    text: t('welcome_step_font_text'),
-    shortcut: 'font',
-  },
-  {
-    icon: 'panel',
-    title: t('welcome_step_workspace_title'),
-    text: t('welcome_step_workspace_text'),
-  },
+const steps = (): { title: string; text: string; shortcut?: PickMode }[] => [
+  { title: t('welcome_step_pick_title'), text: t('welcome_step_pick_text'), shortcut: 'color' },
+  { title: t('welcome_step_font_title'), text: t('welcome_step_font_text'), shortcut: 'font' },
+  { title: t('welcome_step_workspace_title'), text: t('welcome_step_workspace_text') },
 ];
 
-function Shortcut({ value }: { value: string }) {
+/** Hues across the chart, each expanded with the same shade scale the side panel uses. */
+const HUES = [352, 12, 28, 44, 62, 96, 146, 172, 192, 208, 226, 250, 278, 316];
+/** Rows of the chart, light to dark. The very lightest and darkest steps read as grey. */
+const STEPS = [100, 200, 300, 400, 500, 600, 700, 800, 900];
+const START = { column: 1, row: 4 };
+
+/** A paint chart that names the colour under the pointer, the way the picker does on a page. */
+function Chart() {
+  const columns = useMemo(
+    () =>
+      HUES.map((hue) => {
+        const scale = shades(hslToRgb(hue, 78, 52));
+        return STEPS.map((step) => scale.find((s) => s.step === step)!.hex);
+      }),
+    [],
+  );
+  const [at, setAt] = useState(START);
+  const hex = columns[at.column][at.row];
+  const rgb = hexToRgb(hex)!;
+
   return (
-    <span className="shortcut" role="group" aria-label={t('welcome_shortcut_label', value)}>
-      {value.split('+').map((key, index) => (
-        <span key={`${key}-${index}`} className="shortcut-part">
-          {index > 0 && (
-            <span className="shortcut-plus" aria-hidden="true">
-              +
-            </span>
-          )}
-          <kbd>{key}</kbd>
-        </span>
-      ))}
-    </span>
+    <div className="chart" aria-hidden="true">
+      <div className="chart-label" style={{ backgroundColor: hex, color: readableOn(rgb) }}>
+        <span className="chart-name">{nearestColorName(rgb)}</span>
+        <span className="value">{rgbToHex(rgb)}</span>
+      </div>
+      <div className="chart-grid">
+        {columns.map((column, x) => (
+          <div key={HUES[x]} className="chart-column">
+            {column.map((chip, y) => (
+              <span
+                key={chip}
+                className={x === at.column && y === at.row ? 'chip is-on' : 'chip'}
+                style={{ backgroundColor: chip }}
+                onPointerEnter={() => setAt({ column: x, row: y })}
+              />
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -47,67 +62,39 @@ export function App() {
 
   return (
     <main className="welcome">
-      <div className="welcome-inner">
-        <div className="fade-up">
-          <SponsorBanner />
-        </div>
-
-        <header className="welcome-hero">
-          <span className="hero-glow" aria-hidden="true" />
-
-          <div className="brand-lockup fade-up">
-            <span className="brand-mark">
-              <img src="/icon/128.png" width="64" height="64" alt="" />
-            </span>
-            <span className="brand-name">Pickit</span>
-          </div>
-
-          <p className="eyebrow welcome-kicker fade-up" style={{ animationDelay: '60ms' }}>
-            {t('welcome_kicker')}
-          </p>
-          <h1 className="welcome-title fade-up" style={{ animationDelay: '120ms' }}>
-            {t('welcome_title_lead')} <span className="title-accent">{t('welcome_title_accent')}</span>
-          </h1>
-          <p className="muted lead fade-up" style={{ animationDelay: '180ms' }}>
-            {t('welcome_lead')}
-          </p>
-        </header>
-
-        <ol className="steps">
-          {steps().map((step, index) => (
-            <li
-              key={step.title}
-              className="card step fade-up"
-              style={{ animationDelay: `${260 + index * 90}ms` }}
-            >
-              <span className="step-number" aria-hidden="true">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <span className="step-icon">
-                <Icon name={step.icon} size={21} />
-              </span>
-              <h2>{step.title}</h2>
-              <p className="muted">{step.text}</p>
-              {step.shortcut && shortcuts[step.shortcut] && <Shortcut value={shortcuts[step.shortcut]} />}
-            </li>
-          ))}
-        </ol>
-
-        <footer className="welcome-end fade-up" style={{ animationDelay: '560ms' }}>
-          <p className="tip">
-            <Icon name="info" size={14} />
-            <span>{t('welcome_tip_pin')}</span>
-          </p>
-          <button type="button" className="btn btn-primary welcome-cta" onClick={() => window.close()}>
-            {t('welcome_cta')}
-            <Icon name="chevron" size={16} />
-          </button>
-        </footer>
-
-        <div className="fade-up" style={{ animationDelay: '640ms', marginTop: 24 }}>
-          <CreatorCard />
-        </div>
+      <div className="band">
+        <SponsorCredit />
       </div>
+
+      <Chart />
+
+      <header className="band welcome-head">
+        <h1>
+          {t('welcome_title_lead')} {t('welcome_title_accent')}
+        </h1>
+        <div className="welcome-start">
+          <p>{t('welcome_tip_pin')}</p>
+          <button type="button" className="btn btn-primary" onClick={() => window.close()}>
+            {t('welcome_cta')}
+          </button>
+        </div>
+      </header>
+
+      <ul className="band steps">
+        {steps().map((step) => (
+          <li key={step.title}>
+            <h2>{step.title}</h2>
+            <p className="muted">{step.text}</p>
+            {step.shortcut && shortcuts[step.shortcut] && (
+              <Keys value={shortcuts[step.shortcut]} label={t('welcome_shortcut_label', shortcuts[step.shortcut])} />
+            )}
+          </li>
+        ))}
+      </ul>
+
+      <footer className="band welcome-foot">
+        <CreatorCredit />
+      </footer>
     </main>
   );
 }

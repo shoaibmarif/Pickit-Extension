@@ -18,6 +18,7 @@ const TYPES = {
   '.json': 'application/json',
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
+  '.woff2': 'font/woff2',
 };
 
 createServer(async (req, res) => {
@@ -25,6 +26,8 @@ createServer(async (req, res) => {
   const local =
     path === '/__stub.js'
       ? join(ROOT, 'scripts/preview/stub.js')
+      : path === '/store/onest.woff2'
+        ? join(ROOT, 'node_modules/@fontsource-variable/onest/files/onest-latin-wght-normal.woff2')
       : path.startsWith('/store/')
         ? join(ROOT, 'scripts', path)
         : path === '/harness.html' || path === '/'

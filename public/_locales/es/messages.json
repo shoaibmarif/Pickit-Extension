@@ -56,15 +56,6 @@
   "fonts_remove": {
     "message": "Quitar"
   },
-  "fonts_eyebrow_library": {
-    "message": "Biblioteca tipográfica"
-  },
-  "fonts_heading_recent": {
-    "message": "Inspeccionadas recientemente"
-  },
-  "fonts_heading_saved": {
-    "message": "Fuentes guardadas"
-  },
   "fonts_search_label": {
     "message": "Buscar fuentes"
   },
@@ -107,14 +98,8 @@
   "fonts_saved_toast": {
     "message": "Guardada en tus fuentes"
   },
-  "page_loading_eyebrow": {
-    "message": "Análisis de página"
-  },
   "page_loading_heading": {
     "message": "Leyendo esta página"
-  },
-  "page_loading_badge": {
-    "message": "Analizando"
   },
   "page_restricted_title": {
     "message": "No se puede analizar esta página"
@@ -149,20 +134,11 @@
   "page_style_guide_downloaded": {
     "message": "Guía de estilo descargada"
   },
-  "page_current_eyebrow": {
-    "message": "Página actual"
-  },
   "page_this_page": {
     "message": "Esta página"
   },
   "page_rescan": {
     "message": "Reanalizar"
-  },
-  "page_fingerprint_heading": {
-    "message": "Huella de color"
-  },
-  "page_fingerprint_hint": {
-    "message": "Toca para copiar"
   },
   "page_copied_colour": {
     "message": "Color copiado"
@@ -175,9 +151,6 @@
   },
   "page_copied_css_variables": {
     "message": "Variables CSS copiadas"
-  },
-  "page_palette_eyebrow": {
-    "message": "Paleta extraída"
   },
   "page_colours_heading_one": {
     "message": "Colores · {0}"
@@ -215,9 +188,6 @@
   "page_uses_count_other": {
     "message": "{0}×"
   },
-  "page_type_eyebrow": {
-    "message": "Sistema tipográfico"
-  },
   "page_typography_heading_one": {
     "message": "Tipografía · {0}"
   },
@@ -226,9 +196,6 @@
   },
   "page_font_likely": {
     "message": "Probable"
-  },
-  "page_view_on_google_fonts": {
-    "message": "Ver en Google Fonts"
   },
   "page_more_sizes_one": {
     "message": "+{0}"
@@ -376,15 +343,6 @@
   },
   "cmd_empty": {
     "message": "No hay comandos disponibles"
-  },
-  "cmd_footer_navigate": {
-    "message": "navegar"
-  },
-  "cmd_footer_run": {
-    "message": "ejecutar"
-  },
-  "cmd_footer_close": {
-    "message": "cerrar"
   },
   "styleguide_default_title": {
     "message": "Guía de estilo"
@@ -884,9 +842,6 @@
   "contrast_swap": {
     "message": "Intercambiar texto y fondo"
   },
-  "contrast_apca_use": {
-    "message": "APCA: {0}"
-  },
   "contrast_check_aa_body": {
     "message": "AA cuerpo"
   },
@@ -1025,9 +980,6 @@
   "popup_toast_copied_colour": {
     "message": "Color copiado"
   },
-  "popup_open_workspace_label": {
-    "message": "Abrir espacio de trabajo"
-  },
   "popup_settings_label": {
     "message": "Ajustes"
   },
@@ -1037,20 +989,14 @@
   "popup_tool_pick_title": {
     "message": "Capturar color"
   },
-  "popup_tool_pick_sub": {
-    "message": "Clic en un píxel"
-  },
   "popup_tool_font_title": {
     "message": "Ver fuente"
   },
-  "popup_tool_font_sub": {
-    "message": "Pasa sobre texto"
+  "page_default_note": {
+    "message": "Encontrado en la página"
   },
   "popup_empty_colours": {
     "message": "Los colores que captures aparecerán aquí, listos para copiar en cualquier formato."
-  },
-  "popup_latest_colour_label": {
-    "message": "Último color"
   },
   "popup_latest_copy_title": {
     "message": "Copiar en tu formato predeterminado"
@@ -1112,17 +1058,11 @@
   "welcome_shortcut_label": {
     "message": "Atajo {0}"
   },
-  "welcome_kicker": {
-    "message": "Te damos la bienvenida a Pickit"
-  },
   "welcome_title_lead": {
     "message": "Cualquier color. Cualquier fuente."
   },
   "welcome_title_accent": {
     "message": "Al alcance de tu mano."
-  },
-  "welcome_lead": {
-    "message": "Tres cosas que debes saber y listo."
   },
   "welcome_tip_pin": {
     "message": "Consejo: haz clic en el icono de pieza de puzle de la barra de herramientas de Chrome y fija Pickit para tenerlo siempre a un clic."
@@ -1181,14 +1121,8 @@
   "settings_count_palettes_other": {
     "message": "{0} paletas"
   },
-  "settings_eyebrow": {
-    "message": "Preferencias"
-  },
   "settings_heading": {
     "message": "Ajustes de Pickit"
-  },
-  "settings_intro": {
-    "message": "Ajusta cómo se copian los colores, el aspecto de Pickit y lo que recuerda."
   },
   "settings_version_badge": {
     "message": "Versión {0}"
@@ -1370,11 +1304,11 @@
   "sponsor_label": {
     "message": "Patrocinado por"
   },
-  "sponsor_tagline": {
+  "sponsor_toolenhancer": {
     "message": "Herramientas online gratuitas para imágenes, vídeo, audio y PDF. Tus archivos no salen del navegador."
   },
-  "sponsor_tagline_short": {
-    "message": "Herramientas gratis para imágenes, PDF y más"
+  "sponsor_calcdigit": {
+    "message": "Calculadoras online gratuitas de finanzas, salud, matemáticas, conversiones y temas cotidianos."
   },
   "sponsor_cta": {
     "message": "Visitar"

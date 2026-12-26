@@ -1,9 +1,11 @@
 import { useMemo, useState } from 'react';
 import { fontCss, lineHeightLabel, weightName } from '@/core/fonts';
 import { t, tp } from '@/core/i18n';
+import { isFromPage } from '@/core/page-default';
 import { saveFont, toggleFontFavorite, type FontEntry } from '@/core/storage';
 import { copy, Empty, IconButton, Segmented, toast } from '@/ui/components';
 import { useStored } from '@/ui/hooks';
+import { Icon } from '@/ui/icons';
 import { SearchField } from '@/ui/search';
 
 type View = 'recent' | 'saved';
@@ -13,31 +15,31 @@ function FontCard(props: {
   saved: boolean;
   onSave?: () => void;
   onFavorite?: () => void;
-  onRemove: () => void;
+  /** Absent for the page's own font, which is not in a list yet. */
+  onRemove?: () => void;
 }) {
   const { font } = props;
   return (
-    <article className="card stack">
-      <div className="row between">
+    <article className="font-item stack">
+      <div className="type-specimen" style={{ fontFamily: font.stack, fontWeight: font.weight, fontStyle: font.style }} aria-hidden="true">
+        {t('fonts_specimen_pangram')}
+      </div>
+
+      <div className="row">
         <div className="grow">
           <div className="row">
-            <span className="font-name truncate">{font.family}</span>
+            <h3 className="font-name truncate">{font.family}</h3>
             {!font.certain && (
               <span className="badge" title={t('fonts_likely_title')}>
                 {t('fonts_likely_badge')}
               </span>
             )}
           </div>
-          <div className="muted small truncate">
-            {font.sourceLabel} · {font.origin}
+          <div className="faint small truncate">
+            {font.sourceLabel} · {isFromPage(font) ? t('page_default_note') : font.origin}
           </div>
         </div>
         <span className="dot" style={{ background: font.color }} title={font.color} />
-      </div>
-
-      <div className="type-specimen" style={{ fontFamily: font.stack, fontWeight: font.weight }}>
-        <span className="specimen-ag">Ag</span>
-        <span className="specimen-line">{t('fonts_specimen_pangram')}</span>
       </div>
 
       <dl className="facts">
@@ -61,8 +63,8 @@ function FontCard(props: {
         </div>
       </dl>
 
-      <div className="row">
-        <button type="button" className="btn btn-small grow" onClick={() => void copy(fontCss(font), t('fonts_copied_css'))}>
+      <div className="row font-actions">
+        <button type="button" className="btn btn-small" onClick={() => void copy(fontCss(font), t('fonts_copied_css'))}>
           {t('fonts_copy_css')}
         </button>
         {font.link && (
@@ -70,6 +72,7 @@ function FontCard(props: {
             Google Fonts
           </a>
         )}
+        <span className="grow" />
         {props.onSave && !props.saved && <IconButton icon="bookmark" label={t('fonts_save_font')} onClick={props.onSave} />}
         {props.onFavorite && (
           <IconButton
@@ -79,13 +82,13 @@ function FontCard(props: {
             onClick={props.onFavorite}
           />
         )}
-        <IconButton icon="trash" label={t('fonts_remove')} onClick={props.onRemove} />
+        {props.onRemove && <IconButton icon="trash" label={t('fonts_remove')} onClick={props.onRemove} />}
       </div>
     </article>
   );
 }
 
-export function Fonts() {
+export function Fonts({ current, onInspect }: { current: FontEntry | undefined; onInspect: () => void }) {
   const [recent, setRecent, loaded] = useStored('fonts');
   const [saved, setSaved] = useStored('savedFonts');
   const [view, setView] = useState<View>('recent');
@@ -98,17 +101,20 @@ export function Fonts() {
       [font.family, font.stack, font.sourceLabel, font.origin].some((value) => value?.toLowerCase().includes(term)),
     );
   }, [query, source]);
+  // Until a font is inspected on this page, its main font leads the list.
+  const pageFont = view === 'recent' && !query && current && isFromPage(current) ? current : undefined;
+  const save = async ({ id: _id, ts: _ts, ...info }: FontEntry) => {
+    await saveFont(info);
+    toast(t('fonts_saved_toast'));
+  };
   const isSaved = (font: FontEntry) =>
     saved.some((s) => s.family === font.family && s.size === font.size && s.weight === font.weight && s.style === font.style);
 
   return (
     <div className="stack">
-      <div className="section-head">
-        <div>
-          <div className="eyebrow">{t('fonts_eyebrow_library')}</div>
-          <h3>{view === 'recent' ? t('fonts_heading_recent') : t('fonts_heading_saved')}</h3>
-        </div>
-      </div>
+      <button type="button" className="btn btn-primary" onClick={onInspect}>
+        <Icon name="type" /> {t('panel_cmd_inspect_font')}
+      </button>
       <SearchField
         label={t('fonts_search_label')}
         placeholder={t('fonts_search_placeholder')}
@@ -125,9 +131,8 @@ export function Fonts() {
         onChange={setView}
       />
 
-      {loaded && list.length === 0 && (
+      {loaded && list.length === 0 && !pageFont && (
         <Empty
-          icon="type"
           title={query ? t('fonts_empty_search_title') : view === 'recent' ? t('fonts_empty_recent_title') : t('fonts_empty_saved_title')}
         >
           {query
@@ -138,6 +143,8 @@ export function Fonts() {
         </Empty>
       )}
 
+      {pageFont && <FontCard font={pageFont} saved={isSaved(pageFont)} onSave={() => void save(pageFont)} />}
+
       {list.map((font) => (
         <FontCard
           key={font.id}
@@ -145,11 +152,7 @@ export function Fonts() {
           saved={isSaved(font)}
           onSave={
             view === 'recent'
-              ? async () => {
-                  const { id: _id, ts: _ts, ...info } = font;
-                  await saveFont(info);
-                  toast(t('fonts_saved_toast'));
-                }
+              ? () => void save(font)
               : undefined
           }
           onFavorite={

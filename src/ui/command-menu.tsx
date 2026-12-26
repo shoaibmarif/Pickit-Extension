@@ -19,7 +19,7 @@ export interface Command {
   run: () => void | Promise<void>;
 }
 
-export function CommandMenu(props: { commands: Command[]; label?: string; compact?: boolean }): JSX.Element {
+export function CommandMenu(props: { commands: Command[]; label?: string }): JSX.Element {
   const label = props.label ?? t('cmd_default_label');
   // Alt+K always reaches the page. Ctrl/Meta+K are kept as familiar aliases where the
   // browser does not consume them first.
@@ -123,18 +123,16 @@ export function CommandMenu(props: { commands: Command[]; label?: string; compac
       <button
         ref={triggerRef}
         type="button"
-        className="pkcmd__trigger"
-        data-compact={props.compact ? 'true' : undefined}
-        aria-label={props.compact ? t('cmd_trigger_compact_label', label, shortcut) : undefined}
+        className="icon-btn pkcmd__trigger"
+        aria-label={t('cmd_trigger_compact_label', label, shortcut)}
+        title={t('cmd_trigger_compact_label', label, shortcut)}
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={open ? dialogId : undefined}
         aria-keyshortcuts={shortcutKey}
         onClick={openMenu}
       >
-        <Icon name="zap" size={14} />
-        <span className={props.compact ? 'sr-only' : undefined}>{label}</span>
-        <kbd className="pkcmd__key">{shortcut}</kbd>
+        <Icon name="more" size={20} />
       </button>
 
       {open && (
@@ -154,8 +152,8 @@ export function CommandMenu(props: { commands: Command[]; label?: string; compac
           >
             <div className="pkcmd__head">
               <span className="pkcmd__title">{label}</span>
-              <button type="button" className="pkcmd__close" aria-label={t('cmd_close_label')} onClick={closeMenu}>
-                <Icon name="x" size={14} />
+              <button type="button" className="icon-btn" aria-label={t('cmd_close_label')} onClick={closeMenu}>
+                <Icon name="x" />
               </button>
             </div>
 
@@ -178,11 +176,7 @@ export function CommandMenu(props: { commands: Command[]; label?: string; compac
                     onMouseDown={(event) => event.preventDefault()}
                     onClick={() => void runCommand(command)}
                   >
-                    {command.icon ? (
-                      <Icon name={command.icon} size={15} />
-                    ) : (
-                      <span className="pkcmd__option-dot" aria-hidden="true" />
-                    )}
+                    {command.icon && <Icon name={command.icon} />}
                     <span className="pkcmd__option-label">{command.label}</span>
                     {command.hint && <span className="pkcmd__option-hint">{command.hint}</span>}
                   </div>
@@ -193,20 +187,6 @@ export function CommandMenu(props: { commands: Command[]; label?: string; compac
                 {t('cmd_empty')}
               </div>
             )}
-
-            <div className="pkcmd__footer" aria-hidden="true">
-              <span className="pkcmd__keys">
-                <kbd className="pkcmd__key">↑</kbd>
-                <kbd className="pkcmd__key">↓</kbd>
-                {t('cmd_footer_navigate')}
-              </span>
-              <span className="pkcmd__keys">
-                <kbd className="pkcmd__key">↵</kbd>
-                {t('cmd_footer_run')}
-                <kbd className="pkcmd__key">Esc</kbd>
-                {t('cmd_footer_close')}
-              </span>
-            </div>
           </div>
         </div>
       )}

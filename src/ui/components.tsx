@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { COLOR_FORMATS, formatColor, hexToRgb, type ColorFormat } from '@/core/color';
 import type { Settings } from '@/core/storage';
 import { relativeTime, t } from '@/core/i18n';
@@ -72,20 +72,26 @@ export function Segmented<T extends string>(props: {
   options: { value: T; label: string }[];
   onChange: (value: T) => void;
 }) {
-  const index = Math.max(0, props.options.findIndex((option) => option.value === props.value));
-  const style = {
-    '--pk-seg-count': props.options.length,
-    '--pk-seg-index': index,
-  } as CSSProperties;
-
   return (
-    <div className="segmented" style={style} role="group" aria-label={props.label}>
+    <div className="segmented" role="group" aria-label={props.label}>
       {props.options.map((option) => (
         <button key={option.value} type="button" aria-pressed={option.value === props.value} onClick={() => props.onChange(option.value)}>
           {option.label}
         </button>
       ))}
     </div>
+  );
+}
+
+/** A shortcut such as "Alt+Shift+C" as separate key caps. Renders nothing when unset. */
+export function Keys({ value, label }: { value: string; label?: string }) {
+  if (!value) return null;
+  return (
+    <span className="keys" role={label ? 'group' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
+      {value.split('+').map((key) => (
+        <kbd key={key}>{key}</kbd>
+      ))}
+    </span>
   );
 }
 
@@ -105,9 +111,9 @@ export function Switch(props: { checked: boolean; label: string; onChange: (chec
   );
 }
 
-/** Shimmering placeholder for async views. */
-export function Skeleton(props: { height?: number; width?: string; radius?: number }) {
-  return <div className="skeleton" style={{ height: props.height ?? 14, width: props.width ?? '100%', borderRadius: props.radius }} aria-hidden="true" />;
+/** Static placeholder for async views. */
+export function Skeleton(props: { height?: number; width?: string }) {
+  return <div className="skeleton" style={{ height: props.height ?? 14, width: props.width ?? '100%' }} aria-hidden="true" />;
 }
 
 /** A weighted colour ribbon: the wider the segment, the more the colour is used. */
@@ -129,12 +135,9 @@ export function ColorBar({ colors, onSelect }: { colors: { hex: string; weight: 
   );
 }
 
-export function Empty(props: { icon: IconName; title: string; children?: ReactNode; action?: ReactNode }) {
+export function Empty(props: { title: string; children?: ReactNode; action?: ReactNode }) {
   return (
     <div className="empty">
-      <div className="empty-icon">
-        <Icon name={props.icon} size={18} />
-      </div>
       <strong>{props.title}</strong>
       {props.children && <div>{props.children}</div>}
       {props.action}
@@ -161,7 +164,7 @@ function CopyRow({ label, value }: { label: string; value: string }) {
     >
       <span className="sr-only">{t('ui_copy_row_sr', label, value)}</span>
       <span className="copy-row-label" aria-hidden="true">{label}</span>{' '}
-      <span className="copy-row-value" aria-hidden="true">{value}</span>
+      <span className="copy-row-value value" aria-hidden="true">{value}</span>
       <Icon name={copied ? 'check' : 'copy'} size={14} />
     </button>
   );

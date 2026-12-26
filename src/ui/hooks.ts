@@ -52,7 +52,7 @@ export function useStored<K extends keyof State>(
 }
 
 /**
- * Exposes the inspected colour as a small sample on top of the green UI. The
+ * Exposes the inspected colour as the accent of the otherwise neutral UI. The
  * displayed value is lightened on dark surfaces (or darkened on light ones)
  * just enough to stay legible; the picked colour itself is never changed.
  */
@@ -70,7 +70,7 @@ export function useLiveAccent(hex?: string | null, theme: ThemeSetting = 'system
       const color = hexToRgb(hex);
       if (!color) return;
       const dark = theme === 'dark' || (theme === 'system' && query.matches);
-      const display = accessibleAccent(hex, dark ? '#16161A' : '#F0F0F2', 3);
+      const display = accessibleAccent(hex, dark ? '#262626' : '#F3F3F3', 3);
       root.style.setProperty('--pk-sample', display);
       root.style.setProperty('--pk-sample-ink', readableOn(hexToRgb(display) ?? color));
     };

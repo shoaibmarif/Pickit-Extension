@@ -54,8 +54,8 @@ PRIVATE BY DESIGN
 
 Keyboard shortcuts: Alt+Shift+C picks a colour, Alt+Shift+F inspects a font.
 
-Pickit is open source: https://github.com/Toolvanta/Pickit
-Sponsored by ToolEnhancer (https://toolenhancer.com), free online tools for images, video, audio and PDFs. The sponsor credit appears only on Pickit's own pages, never on websites you visit.
+Pickit is open source: https://github.com/shoaibmarif/Pickit-Extension
+Sponsored by ToolEnhancer (https://toolenhancer.com), free online tools for images, video, audio and PDFs, and CalcDigit (https://calcdigit.com), free online calculators. The sponsor credits appear only on Pickit's own pages, never on websites you visit.
 ```
 
 **Graphic assets**
@@ -73,8 +73,8 @@ Sponsored by ToolEnhancer (https://toolenhancer.com), free online tools for imag
 
 **Additional fields**
 
-- Official URL / homepage: `https://github.com/Toolvanta/Pickit`
-- Support URL: `https://github.com/Toolvanta/Pickit/issues`
+- Official URL / homepage: `https://github.com/shoaibmarif/Pickit-Extension`
+- Support URL: `https://github.com/shoaibmarif/Pickit-Extension/issues`
 
 ## Privacy practices tab
 
@@ -100,10 +100,10 @@ Sponsored by ToolEnhancer (https://toolenhancer.com), free online tools for imag
 - [x] I do not use or transfer user data for purposes that are unrelated to my item's single purpose
 - [x] I do not use or transfer user data to determine creditworthiness or for lending purposes
 
-**Privacy policy URL:** `https://github.com/Toolvanta/Pickit/blob/master/PRIVACY.md`
+**Privacy policy URL:** `https://github.com/shoaibmarif/Pickit-Extension/blob/master/PRIVACY.md`
 
 ## Before you submit
 
 1. Bump `version` in `package.json` for every new upload.
 2. `npm run zip` and upload `.output/pickit-<version>-chrome.zip`.
-3. Mention the sponsor credit in the description (already included above).
+3. Mention the sponsor credits in the description (already included above).

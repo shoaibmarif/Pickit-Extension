@@ -56,15 +56,6 @@
   "fonts_remove": {
     "message": "削除"
   },
-  "fonts_eyebrow_library": {
-    "message": "書体ライブラリ"
-  },
-  "fonts_heading_recent": {
-    "message": "最近調べたフォント"
-  },
-  "fonts_heading_saved": {
-    "message": "保存したフォント"
-  },
   "fonts_search_label": {
     "message": "フォントを検索"
   },
@@ -101,14 +92,8 @@
   "fonts_saved_toast": {
     "message": "フォントを保存しました"
   },
-  "page_loading_eyebrow": {
-    "message": "ページスキャン"
-  },
   "page_loading_heading": {
     "message": "ページを読み取っています"
-  },
-  "page_loading_badge": {
-    "message": "処理中"
   },
   "page_restricted_title": {
     "message": "このページはスキャンできません"
@@ -143,20 +128,11 @@
   "page_style_guide_downloaded": {
     "message": "スタイルガイドをダウンロードしました"
   },
-  "page_current_eyebrow": {
-    "message": "現在のページ"
-  },
   "page_this_page": {
     "message": "このページ"
   },
   "page_rescan": {
     "message": "再スキャン"
-  },
-  "page_fingerprint_heading": {
-    "message": "カラーフィンガープリント"
-  },
-  "page_fingerprint_hint": {
-    "message": "タップしてコピー"
   },
   "page_copied_colour": {
     "message": "色をコピーしました"
@@ -169,9 +145,6 @@
   },
   "page_copied_css_variables": {
     "message": "CSS 変数をコピーしました"
-  },
-  "page_palette_eyebrow": {
-    "message": "抽出したパレット"
   },
   "page_colours_heading_other": {
     "message": "カラー · {0}"
@@ -203,17 +176,11 @@
   "page_uses_count_other": {
     "message": "{0}回"
   },
-  "page_type_eyebrow": {
-    "message": "タイプシステム"
-  },
   "page_typography_heading_other": {
     "message": "タイポグラフィ · {0}"
   },
   "page_font_likely": {
     "message": "推定"
-  },
-  "page_view_on_google_fonts": {
-    "message": "Google Fonts で見る"
   },
   "page_more_sizes_other": {
     "message": "+{0}"
@@ -352,15 +319,6 @@
   },
   "cmd_empty": {
     "message": "利用できるコマンドはありません"
-  },
-  "cmd_footer_navigate": {
-    "message": "移動"
-  },
-  "cmd_footer_run": {
-    "message": "実行"
-  },
-  "cmd_footer_close": {
-    "message": "閉じる"
   },
   "styleguide_default_title": {
     "message": "スタイルガイド"
@@ -851,9 +809,6 @@
   "contrast_swap": {
     "message": "文字と背景を入れ替え"
   },
-  "contrast_apca_use": {
-    "message": "APCA：{0}"
-  },
   "contrast_check_aa_body": {
     "message": "AA 本文"
   },
@@ -992,9 +947,6 @@
   "popup_toast_copied_colour": {
     "message": "コピーしました"
   },
-  "popup_open_workspace_label": {
-    "message": "ワークスペースパネルを開く"
-  },
   "popup_settings_label": {
     "message": "設定"
   },
@@ -1004,20 +956,14 @@
   "popup_tool_pick_title": {
     "message": "色を取得"
   },
-  "popup_tool_pick_sub": {
-    "message": "任意のピクセルをクリック"
-  },
   "popup_tool_font_title": {
     "message": "フォントを調べる"
   },
-  "popup_tool_font_sub": {
-    "message": "テキストにホバー"
+  "page_default_note": {
+    "message": "ページから検出"
   },
   "popup_empty_colours": {
     "message": "取得した色はここに表示され、任意の形式でコピーできます。"
-  },
-  "popup_latest_colour_label": {
-    "message": "最新の色"
   },
   "popup_latest_copy_title": {
     "message": "既定の形式でコピー"
@@ -1079,17 +1025,11 @@
   "welcome_shortcut_label": {
     "message": "ショートカット {0}"
   },
-  "welcome_kicker": {
-    "message": "Pickit へようこそ"
-  },
   "welcome_title_lead": {
     "message": "どんな色も、どんなフォントも。"
   },
   "welcome_title_accent": {
     "message": "すぐ手の届くところに。"
-  },
-  "welcome_lead": {
-    "message": "知っておきたい 3 つのポイントです。"
   },
   "welcome_tip_pin": {
     "message": "ヒント：Chrome ツールバーのパズルアイコンをクリックして Pickit を固定すると、いつでもワンクリックで使えます。"
@@ -1139,14 +1079,8 @@
   "settings_count_palettes_other": {
     "message": "{0} 件のパレット"
   },
-  "settings_eyebrow": {
-    "message": "環境設定"
-  },
   "settings_heading": {
     "message": "Pickit の設定"
-  },
-  "settings_intro": {
-    "message": "色のコピー方法、Pickit の見た目、記録する内容を調整できます。"
   },
   "settings_version_badge": {
     "message": "バージョン {0}"
@@ -1325,11 +1259,11 @@
   "sponsor_label": {
     "message": "スポンサー"
   },
-  "sponsor_tagline": {
+  "sponsor_toolenhancer": {
     "message": "画像・動画・音声・PDF 向けの無料オンラインツール。ファイルはブラウザー内で処理されます。"
   },
-  "sponsor_tagline_short": {
-    "message": "画像や PDF などの無料ツール"
+  "sponsor_calcdigit": {
+    "message": "金融・健康・数学・単位換算・日常の疑問に使える無料オンライン計算ツール。"
   },
   "sponsor_cta": {
     "message": "開く"

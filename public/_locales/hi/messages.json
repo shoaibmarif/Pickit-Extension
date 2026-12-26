@@ -56,15 +56,6 @@
   "fonts_remove": {
     "message": "हटाएँ"
   },
-  "fonts_eyebrow_library": {
-    "message": "टाइप लाइब्रेरी"
-  },
-  "fonts_heading_recent": {
-    "message": "हाल ही में जाँचे गए"
-  },
-  "fonts_heading_saved": {
-    "message": "सेव किए गए फ़ॉन्ट"
-  },
   "fonts_search_label": {
     "message": "फ़ॉन्ट खोजें"
   },
@@ -107,14 +98,8 @@
   "fonts_saved_toast": {
     "message": "आपके फ़ॉन्ट में सेव हो गया"
   },
-  "page_loading_eyebrow": {
-    "message": "पेज स्कैन"
-  },
   "page_loading_heading": {
     "message": "यह पेज पढ़ा जा रहा है"
-  },
-  "page_loading_badge": {
-    "message": "जारी है"
   },
   "page_restricted_title": {
     "message": "यह पेज स्कैन नहीं किया जा सकता"
@@ -149,20 +134,11 @@
   "page_style_guide_downloaded": {
     "message": "स्टाइल गाइड डाउनलोड हो गई"
   },
-  "page_current_eyebrow": {
-    "message": "मौजूदा पेज"
-  },
   "page_this_page": {
     "message": "यह पेज"
   },
   "page_rescan": {
     "message": "रीस्कैन"
-  },
-  "page_fingerprint_heading": {
-    "message": "रंग फ़िंगरप्रिंट"
-  },
-  "page_fingerprint_hint": {
-    "message": "कॉपी करने के लिए टैप करें"
   },
   "page_copied_colour": {
     "message": "रंग कॉपी हो गया"
@@ -175,9 +151,6 @@
   },
   "page_copied_css_variables": {
     "message": "CSS वैरिएबल कॉपी हो गए"
-  },
-  "page_palette_eyebrow": {
-    "message": "निकाला गया पैलेट"
   },
   "page_colours_heading_one": {
     "message": "रंग · {0}"
@@ -215,9 +188,6 @@
   "page_uses_count_other": {
     "message": "{0}×"
   },
-  "page_type_eyebrow": {
-    "message": "टाइप सिस्टम"
-  },
   "page_typography_heading_one": {
     "message": "टाइपोग्राफ़ी · {0}"
   },
@@ -226,9 +196,6 @@
   },
   "page_font_likely": {
     "message": "संभावित"
-  },
-  "page_view_on_google_fonts": {
-    "message": "Google Fonts पर देखें"
   },
   "page_more_sizes_one": {
     "message": "+{0}"
@@ -376,15 +343,6 @@
   },
   "cmd_empty": {
     "message": "कोई कमांड उपलब्ध नहीं"
-  },
-  "cmd_footer_navigate": {
-    "message": "नेविगेट"
-  },
-  "cmd_footer_run": {
-    "message": "चलाएँ"
-  },
-  "cmd_footer_close": {
-    "message": "बंद करें"
   },
   "styleguide_default_title": {
     "message": "स्टाइल गाइड"
@@ -884,9 +842,6 @@
   "contrast_swap": {
     "message": "टेक्स्ट और बैकग्राउंड की अदला-बदली करें"
   },
-  "contrast_apca_use": {
-    "message": "APCA: {0}"
-  },
   "contrast_check_aa_body": {
     "message": "AA बॉडी"
   },
@@ -1025,9 +980,6 @@
   "popup_toast_copied_colour": {
     "message": "रंग कॉपी हुआ"
   },
-  "popup_open_workspace_label": {
-    "message": "वर्कस्पेस पैनल खोलें"
-  },
   "popup_settings_label": {
     "message": "सेटिंग्स"
   },
@@ -1037,20 +989,14 @@
   "popup_tool_pick_title": {
     "message": "रंग चुनें"
   },
-  "popup_tool_pick_sub": {
-    "message": "कोई पिक्सेल क्लिक करें"
-  },
   "popup_tool_font_title": {
     "message": "फ़ॉन्ट जाँचें"
   },
-  "popup_tool_font_sub": {
-    "message": "टेक्स्ट पर होवर करें"
+  "page_default_note": {
+    "message": "पेज पर मिला"
   },
   "popup_empty_colours": {
     "message": "आपके चुने रंग यहाँ दिखेंगे, किसी भी फ़ॉर्मैट में कॉपी के लिए तैयार।"
-  },
-  "popup_latest_colour_label": {
-    "message": "नया रंग"
   },
   "popup_latest_copy_title": {
     "message": "अपने डिफ़ॉल्ट फ़ॉर्मैट में कॉपी करें"
@@ -1112,17 +1058,11 @@
   "welcome_shortcut_label": {
     "message": "शॉर्टकट {0}"
   },
-  "welcome_kicker": {
-    "message": "Pickit में आपका स्वागत है"
-  },
   "welcome_title_lead": {
     "message": "कोई भी रंग। कोई भी फ़ॉन्ट।"
   },
   "welcome_title_accent": {
     "message": "बस एक क्लिक दूर।"
-  },
-  "welcome_lead": {
-    "message": "तीन बातें जान लें, फिर आप तैयार हैं।"
   },
   "welcome_tip_pin": {
     "message": "सुझाव: Chrome के टूलबार में पज़ल आइकन पर क्लिक करें और Pickit को पिन करें, ताकि यह हमेशा एक क्लिक की दूरी पर रहे।"
@@ -1181,14 +1121,8 @@
   "settings_count_palettes_other": {
     "message": "{0} पैलेट"
   },
-  "settings_eyebrow": {
-    "message": "प्राथमिकताएँ"
-  },
   "settings_heading": {
     "message": "Pickit सेटिंग्स"
-  },
-  "settings_intro": {
-    "message": "तय करें कि रंग कैसे कॉपी हों, Pickit कैसा दिखे और वह क्या याद रखे।"
   },
   "settings_version_badge": {
     "message": "वर्शन {0}"
@@ -1370,11 +1304,11 @@
   "sponsor_label": {
     "message": "प्रायोजक"
   },
-  "sponsor_tagline": {
+  "sponsor_toolenhancer": {
     "message": "इमेज, वीडियो, ऑडियो और PDF के लिए मुफ़्त ऑनलाइन टूल। फ़ाइलें आपके ब्राउज़र में ही रहती हैं।"
   },
-  "sponsor_tagline_short": {
-    "message": "इमेज, PDF और अन्य के लिए मुफ़्त टूल"
+  "sponsor_calcdigit": {
+    "message": "वित्त, स्वास्थ्य, गणित, रूपांतरण और रोज़मर्रा के सवालों के लिए मुफ़्त ऑनलाइन कैलकुलेटर।"
   },
   "sponsor_cta": {
     "message": "देखें"

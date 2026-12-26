@@ -1,17 +1,19 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useState } from 'react';
 import { browser } from 'wxt/browser';
 import { hexToRgb, nearestColorName, readableOn } from '@/core/color';
 import { isRestrictedUrl, RATING_PROMPT_AFTER_PICKS, storeReviewUrl } from '@/core/config';
 import { weightName } from '@/core/fonts';
 import { t } from '@/core/i18n';
+import { isFromPage } from '@/core/page-default';
 import type { BackgroundRequest, FailureReason, PickMode, StartResponse } from '@/core/messages';
 import { copy, IconButton, inDefaultFormat, Toaster } from '@/ui/components';
 import { CommandMenu, type Command } from '@/ui/command-menu';
 import { shortcutTitle, useLiveAccent, useShortcuts, useStored, useTheme } from '@/ui/hooks';
 import { Icon, type IconName } from '@/ui/icons';
+import { usePageDefault } from '@/ui/page-default';
 import { CreatorIcons, SponsorLine } from '@/ui/sponsor';
 
-const RECENT_COUNT = 9;
+const RECENT_COUNT = 12;
 
 function failureMessage(reason: FailureReason): { title: string; text: string } {
   switch (reason) {
@@ -24,26 +26,24 @@ function failureMessage(reason: FailureReason): { title: string; text: string } 
   }
 }
 
-function Keys({ value }: { value: string }) {
-  if (!value) return null;
+function Tool(props: { icon: IconName; title: string; shortcut: string; disabled: boolean; primary?: boolean; onClick: () => void }) {
   return (
-    <span className="keys" aria-hidden="true">
-      {value.split('+').map((key, i) => (
-        <kbd key={`${key}-${i}`}>{key}</kbd>
-      ))}
-    </span>
-  );
-}
-
-function Tool(props: { icon: IconName; title: string; sub: string; shortcut: string; disabled: boolean; onClick: () => void }) {
-  return (
-    <button type="button" className="tool" title={shortcutTitle(props.shortcut)} disabled={props.disabled} onClick={props.onClick}>
-      <span className="tool-icon">
-        <Icon name={props.icon} size={18} />
+    <button
+      type="button"
+      className={props.primary ? 'tool tool-primary' : 'tool'}
+      title={shortcutTitle(props.shortcut)}
+      disabled={props.disabled}
+      onClick={props.onClick}
+    >
+      <Icon name={props.icon} size={18} />
+      <span className="tool-text">
+        <span className="tool-title">{props.title}</span>
+        {props.shortcut && (
+          <span className="tool-shortcut" aria-hidden="true">
+            {props.shortcut}
+          </span>
+        )}
       </span>
-      <span className="tool-title">{props.title}</span>
-      <span className="tool-sub">{props.sub}</span>
-      <Keys value={props.shortcut} />
     </button>
   );
 }
@@ -91,9 +91,13 @@ export function App() {
   }
 
   const blocked = failure === 'restricted' || tab === null;
-  const current = colors.find((c) => c.id === selected) ?? colors[0];
+  // The page's own colours fill the strip until there are picks to show there.
+  const page = usePageDefault(colors, fonts);
+  const strip =
+    colors.length > 1 ? colors : [...colors, ...page.pageColors.filter((c) => c.hex !== colors[0]?.hex)];
+  const current = strip.find((c) => c.id === selected) ?? page.color;
   const currentRgb = current ? hexToRgb(current.hex) : null;
-  const lastFont = fonts[0];
+  const font = page.font;
   const askForRating = stats.picks >= RATING_PROMPT_AFTER_PICKS && !stats.ratingDismissed;
 
   useLiveAccent(current?.hex, settings.theme);
@@ -121,25 +125,72 @@ export function App() {
     { id: 'settings', label: t('popup_command_open_settings'), icon: 'settings', run: () => void browser.runtime.openOptionsPage() },
   ];
 
+  const value = current ? inDefaultFormat(current.hex, settings) : '';
+
   return (
     <main className="popup">
-      <header className="popup-head">
-        <div className="brand">
-          <img className="brand-mark" src="/icon/32.png" width="24" height="24" alt="" />
+      {/* The latest colour fills the top of the popup, header included. */}
+      <div
+        className={current ? 'field' : 'field field-empty'}
+        style={current && currentRgb ? { backgroundColor: current.hex, color: readableOn(currentRgb) } : undefined}
+      >
+        <header className="popup-head">
           <span className="brand-name">Pickit</span>
+          <div className="row popup-actions">
+            <CommandMenu commands={commands} />
+            <IconButton icon="settings" label={t('popup_settings_label')} onClick={() => void browser.runtime.openOptionsPage()} />
+          </div>
+        </header>
+
+        {colorsLoaded && page.ready && !current && <p className="field-hint">{t('popup_empty_colours')}</p>}
+
+        {current && currentRgb && (
+          <button
+            type="button"
+            className="field-copy"
+            aria-label={t('popup_recent_copy_label', value)}
+            title={t('popup_latest_copy_title')}
+            onClick={() => void copy(value, t('popup_toast_copied_colour'))}
+          >
+            <span className="field-name">{nearestColorName(currentRgb)}</span>
+            <span className="field-meta">
+              <span className="value">{value}</span>
+              {isFromPage(current) ? (
+                <span className="truncate">{t('page_default_note')}</span>
+              ) : (
+                <span className="value truncate">{current.token ?? (current.origin === 'screen' ? t('popup_origin_screen') : current.origin)}</span>
+              )}
+              <Icon name="copy" />
+            </span>
+          </button>
+        )}
+      </div>
+
+      {strip.length > 1 && (
+        <div className="recent" role="group" aria-label={colors.length > 1 ? t('popup_recent_colours_label') : t('page_default_note')}>
+          {strip.slice(0, RECENT_COUNT).map((color) => (
+            <button
+              key={color.id}
+              type="button"
+              className="recent-swatch"
+              style={{ backgroundColor: color.hex, color: readableOn(hexToRgb(color.hex)!) }}
+              aria-label={t('popup_recent_copy_label', inDefaultFormat(color.hex, settings))}
+              aria-pressed={color.id === current?.id}
+              title={t('popup_recent_copy_title', inDefaultFormat(color.hex, settings))}
+              onClick={() => {
+                setSelected(color.id);
+                void copy(inDefaultFormat(color.hex, settings));
+              }}
+            />
+          ))}
         </div>
-        <div className="row" style={{ gap: 2 }}>
-          <CommandMenu commands={commands} compact />
-          <IconButton icon="panel" label={t('popup_open_workspace_label')} onClick={openPanel} />
-          <IconButton icon="settings" label={t('popup_settings_label')} onClick={() => void browser.runtime.openOptionsPage()} />
-        </div>
-      </header>
+      )}
 
       <section className="tools" aria-label={t('popup_tools_label')}>
         <Tool
+          primary
           icon="pipette"
           title={t('popup_tool_pick_title')}
-          sub={t('popup_tool_pick_sub')}
           shortcut={shortcuts.color}
           disabled={blocked || busy}
           onClick={() => void start('color')}
@@ -147,7 +198,6 @@ export function App() {
         <Tool
           icon="type"
           title={t('popup_tool_font_title')}
-          sub={t('popup_tool_font_sub')}
           shortcut={shortcuts.font}
           disabled={blocked || busy}
           onClick={() => void start('font')}
@@ -164,78 +214,32 @@ export function App() {
         </div>
       )}
 
-      {colorsLoaded && !current && (
-        <div className="popup-empty">
-          <Icon name="sparkles" size={16} />
-          <span>{t('popup_empty_colours')}</span>
-        </div>
-      )}
-
-      {current && currentRgb && (
-        <section className="latest" aria-label={t('popup_latest_colour_label')}>
-          <button
-            type="button"
-            className="latest-card"
-            style={{ '--latest': current.hex, color: readableOn(currentRgb) } as CSSProperties}
-            title={t('popup_latest_copy_title')}
-            onClick={() => void copy(inDefaultFormat(current.hex, settings), t('popup_toast_copied_colour'))}
-          >
-            <span className="latest-name">{nearestColorName(currentRgb)}</span>
-            <span className="latest-value mono">
-              {inDefaultFormat(current.hex, settings)}
-              <Icon name="copy" size={13} />
-            </span>
-            <span className="latest-origin truncate">
-              {current.token ?? (current.origin === 'screen' ? t('popup_origin_screen') : current.origin)}
-            </span>
-          </button>
-
-          {colors.length > 1 && (
-            <div className="recent" role="group" aria-label={t('popup_recent_colours_label')}>
-              {colors.slice(0, RECENT_COUNT).map((color, index) => (
-                <button
-                  key={color.id}
-                  type="button"
-                  className="recent-swatch"
-                  style={{ background: color.hex, '--pk-i': index } as CSSProperties}
-                  aria-label={t('popup_recent_copy_label', inDefaultFormat(color.hex, settings))}
-                  aria-pressed={color.id === current.id}
-                  title={t('popup_recent_copy_title', inDefaultFormat(color.hex, settings))}
-                  onClick={() => {
-                    setSelected(color.id);
-                    void copy(inDefaultFormat(color.hex, settings));
-                  }}
-                />
-              ))}
-            </div>
-          )}
-        </section>
-      )}
-
-      {lastFont && (
-        <section className="font-row" aria-label={t('popup_latest_font_label')}>
+      {font && (
+        <section className="font-row" aria-label={isFromPage(font) ? t('page_default_note') : t('popup_latest_font_label')}>
           <span
             className="font-specimen"
-            style={{ fontFamily: lastFont.stack, fontWeight: lastFont.weight, fontStyle: lastFont.style }}
+            style={{ fontFamily: font.stack, fontWeight: font.weight, fontStyle: font.style }}
             aria-hidden="true"
           >
             Aa
           </span>
           <div className="grow">
-            <div className="font-family truncate">{lastFont.family}</div>
+            <div className="font-family truncate">{font.family}</div>
             <div className="faint small truncate">
-              {t('popup_font_details', lastFont.size, weightName(lastFont.weight), lastFont.sourceLabel)}
+              {isFromPage(font) && `${t('page_default_note')} · `}
+              {t('popup_font_details', font.size, weightName(font.weight), font.sourceLabel)}
             </div>
           </div>
-          <span className="dot" style={{ background: lastFont.color }} title={lastFont.color} />
+          <span className="dot" style={{ background: font.color }} title={font.color} />
         </section>
       )}
 
       <button type="button" className="panel-link" onClick={openPanel}>
-        <Icon name="layers" size={15} />
-        <span className="grow">{t('popup_workspace_link')}</span>
-        <span className="faint small">{t('popup_workspace_link_sub')}</span>
-        <Icon name="chevron" size={14} />
+        <span className="grow">
+          <span className="panel-link-title">{t('popup_workspace_link')}</span>
+          <span className="faint small truncate">{t('popup_workspace_link_sub')}</span>
+        </span>
+        <Icon name="panel" size={18} />
       </button>
 
       {askForRating && (
@@ -263,10 +267,10 @@ export function App() {
         </div>
       )}
 
-      <div className="footer-row">
+      <footer className="footer-row popup-foot">
         <SponsorLine />
         <CreatorIcons />
-      </div>
+      </footer>
 
       <Toaster />
     </main>

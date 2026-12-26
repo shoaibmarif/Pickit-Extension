@@ -56,15 +56,6 @@
   "fonts_remove": {
     "message": "移除"
   },
-  "fonts_eyebrow_library": {
-    "message": "字体库"
-  },
-  "fonts_heading_recent": {
-    "message": "最近检查"
-  },
-  "fonts_heading_saved": {
-    "message": "已保存的字体"
-  },
   "fonts_search_label": {
     "message": "搜索字体"
   },
@@ -101,14 +92,8 @@
   "fonts_saved_toast": {
     "message": "已保存到你的字体"
   },
-  "page_loading_eyebrow": {
-    "message": "页面扫描"
-  },
   "page_loading_heading": {
     "message": "正在读取此页面"
-  },
-  "page_loading_badge": {
-    "message": "处理中"
   },
   "page_restricted_title": {
     "message": "无法扫描此页面"
@@ -143,20 +128,11 @@
   "page_style_guide_downloaded": {
     "message": "样式指南已下载"
   },
-  "page_current_eyebrow": {
-    "message": "当前页面"
-  },
   "page_this_page": {
     "message": "此页面"
   },
   "page_rescan": {
     "message": "重新扫描"
-  },
-  "page_fingerprint_heading": {
-    "message": "颜色指纹"
-  },
-  "page_fingerprint_hint": {
-    "message": "点按色块即可复制"
   },
   "page_copied_colour": {
     "message": "已复制颜色"
@@ -169,9 +145,6 @@
   },
   "page_copied_css_variables": {
     "message": "已复制 CSS 变量"
-  },
-  "page_palette_eyebrow": {
-    "message": "提取的调色板"
   },
   "page_colours_heading_other": {
     "message": "颜色 · {0}"
@@ -203,17 +176,11 @@
   "page_uses_count_other": {
     "message": "{0} 次"
   },
-  "page_type_eyebrow": {
-    "message": "字体系统"
-  },
   "page_typography_heading_other": {
     "message": "排版 · {0}"
   },
   "page_font_likely": {
     "message": "推测"
-  },
-  "page_view_on_google_fonts": {
-    "message": "在 Google Fonts 上查看"
   },
   "page_more_sizes_other": {
     "message": "+{0}"
@@ -352,15 +319,6 @@
   },
   "cmd_empty": {
     "message": "没有可用的命令"
-  },
-  "cmd_footer_navigate": {
-    "message": "导航"
-  },
-  "cmd_footer_run": {
-    "message": "运行"
-  },
-  "cmd_footer_close": {
-    "message": "关闭"
   },
   "styleguide_default_title": {
     "message": "样式指南"
@@ -851,9 +809,6 @@
   "contrast_swap": {
     "message": "交换文字和背景"
   },
-  "contrast_apca_use": {
-    "message": "APCA：{0}"
-  },
   "contrast_check_aa_body": {
     "message": "AA 正文"
   },
@@ -992,9 +947,6 @@
   "popup_toast_copied_colour": {
     "message": "已复制颜色"
   },
-  "popup_open_workspace_label": {
-    "message": "打开工作区面板"
-  },
   "popup_settings_label": {
     "message": "设置"
   },
@@ -1004,20 +956,14 @@
   "popup_tool_pick_title": {
     "message": "拾取颜色"
   },
-  "popup_tool_pick_sub": {
-    "message": "点击任意像素"
-  },
   "popup_tool_font_title": {
     "message": "检查字体"
   },
-  "popup_tool_font_sub": {
-    "message": "悬停在任意文字上"
+  "page_default_note": {
+    "message": "来自此页面"
   },
   "popup_empty_colours": {
     "message": "你拾取的颜色会显示在这里，可按任意格式复制。"
-  },
-  "popup_latest_colour_label": {
-    "message": "最新颜色"
   },
   "popup_latest_copy_title": {
     "message": "以默认格式复制"
@@ -1079,17 +1025,11 @@
   "welcome_shortcut_label": {
     "message": "快捷键 {0}"
   },
-  "welcome_kicker": {
-    "message": "欢迎使用 Pickit"
-  },
   "welcome_title_lead": {
     "message": "任意颜色，任意字体。"
   },
   "welcome_title_accent": {
     "message": "触手可及。"
-  },
-  "welcome_lead": {
-    "message": "了解以下三点，即可开始使用。"
   },
   "welcome_tip_pin": {
     "message": "提示：点击 Chrome 工具栏中的拼图图标并固定 Pickit，随时一键即可打开。"
@@ -1139,14 +1079,8 @@
   "settings_count_palettes_other": {
     "message": "{0} 个调色板"
   },
-  "settings_eyebrow": {
-    "message": "偏好设置"
-  },
   "settings_heading": {
     "message": "Pickit 设置"
-  },
-  "settings_intro": {
-    "message": "调整颜色的复制方式、Pickit 的外观以及它保存的内容。"
   },
   "settings_version_badge": {
     "message": "版本 {0}"
@@ -1325,11 +1259,11 @@
   "sponsor_label": {
     "message": "赞助商"
   },
-  "sponsor_tagline": {
+  "sponsor_toolenhancer": {
     "message": "免费的在线图片、视频、音频和 PDF 工具。文件只在浏览器中处理。"
   },
-  "sponsor_tagline_short": {
-    "message": "免费的图片、PDF 等工具"
+  "sponsor_calcdigit": {
+    "message": "免费的在线计算器，涵盖财务、健康、数学、换算和日常问题。"
   },
   "sponsor_cta": {
     "message": "访问"

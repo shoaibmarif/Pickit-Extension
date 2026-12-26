@@ -29,18 +29,27 @@ export function isRestrictedUrl(url: string | undefined): boolean {
 }
 
 /**
- * Sponsor shown on Pickit's own pages. The UTM tags let the sponsor see visits came
- * from Pickit; they carry nothing about the person or the pages they visit.
+ * Sponsors shown on Pickit's own pages, in this order. The UTM tags let a sponsor see visits
+ * came from Pickit; they carry nothing about the person or the pages they visit.
+ * Each id needs a one-line description in src/ui/sponsor.tsx.
  */
-export const SPONSOR = {
-  name: 'ToolEnhancer',
-  url: 'https://toolenhancer.com/?utm_source=pickit&utm_medium=extension&utm_campaign=sponsor',
-} as const;
+export const SPONSORS = [
+  {
+    id: 'toolenhancer',
+    name: 'ToolEnhancer',
+    url: 'https://toolenhancer.com/?utm_source=pickit&utm_medium=extension&utm_campaign=sponsor',
+  },
+  {
+    id: 'calcdigit',
+    name: 'CalcDigit',
+    url: 'https://calcdigit.com/?utm_source=pickit&utm_medium=extension&utm_campaign=sponsor',
+  },
+] as const;
 
 /** The maker and the project's public pages, shown in the About areas. */
 export const CREATOR = {
   name: 'Shoaib Arif',
-  github: 'https://github.com/Toolvanta/Pickit',
+  github: 'https://github.com/shoaibmarif/Pickit-Extension',
   linkedin: 'https://www.linkedin.com/in/shoaibmarif/',
   portfolio: 'https://shoaibarif.vercel.app/',
 } as const;

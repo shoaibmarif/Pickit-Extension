@@ -70,18 +70,6 @@
     "message": "Remove",
     "description": "Side panel, font card: tooltip and screen-reader label of the trash icon button that removes the font from the list."
   },
-  "fonts_eyebrow_library": {
-    "message": "Type library",
-    "description": "Side panel, Fonts tab: small uppercase label above the section heading. Short."
-  },
-  "fonts_heading_recent": {
-    "message": "Recently inspected",
-    "description": "Side panel, Fonts tab: heading when the list of recently inspected fonts is shown."
-  },
-  "fonts_heading_saved": {
-    "message": "Saved fonts",
-    "description": "Side panel, Fonts tab: heading when the list of saved fonts is shown."
-  },
   "fonts_search_label": {
     "message": "Search fonts",
     "description": "Side panel, Fonts tab: screen-reader label of the search field."
@@ -138,17 +126,9 @@
     "message": "Saved to your fonts",
     "description": "Toast shown after a recent font was saved."
   },
-  "page_loading_eyebrow": {
-    "message": "Page scan",
-    "description": "Side panel, Page tab: small uppercase label above the heading while the page is being scanned. Short."
-  },
   "page_loading_heading": {
     "message": "Reading this page",
     "description": "Side panel, Page tab: heading while the page is being scanned."
-  },
-  "page_loading_badge": {
-    "message": "Working",
-    "description": "Side panel, Page tab: small badge shown while scanning. One short word."
   },
   "page_restricted_title": {
     "message": "This page cannot be scanned",
@@ -194,10 +174,6 @@
     "message": "Style guide downloaded",
     "description": "Toast shown after the style-guide image was downloaded."
   },
-  "page_current_eyebrow": {
-    "message": "Current page",
-    "description": "Side panel, Page tab: small uppercase label above the page hostname. Short."
-  },
   "page_this_page": {
     "message": "This page",
     "description": "Side panel, Page tab: shown in place of the hostname when the page has none (e.g. a local file)."
@@ -205,14 +181,6 @@
   "page_rescan": {
     "message": "Rescan",
     "description": "Side panel, Page tab: small button that scans the page again. One short word."
-  },
-  "page_fingerprint_heading": {
-    "message": "Colour fingerprint",
-    "description": "Side panel, Page tab: heading above the bar showing the page's colours by how much each is used."
-  },
-  "page_fingerprint_hint": {
-    "message": "Tap a swatch to copy",
-    "description": "Side panel, Page tab: hint next to the colour fingerprint heading. Keep short."
   },
   "page_copied_colour": {
     "message": "Copied colour",
@@ -229,10 +197,6 @@
   "page_copied_css_variables": {
     "message": "Copied CSS variables",
     "description": "Toast shown after the page colours were copied as CSS variables."
-  },
-  "page_palette_eyebrow": {
-    "message": "Extracted palette",
-    "description": "Side panel, Page tab: small uppercase label above the colour list heading. Short."
   },
   "page_colours_heading_one": {
     "message": "Colours · {0}",
@@ -282,10 +246,6 @@
     "message": "{0}×",
     "description": "Side panel, Page tab: how many times a colour or font is used on the page; {0} is the count. Very short."
   },
-  "page_type_eyebrow": {
-    "message": "Type system",
-    "description": "Side panel, Page tab: small uppercase label above the typography heading. Short."
-  },
   "page_typography_heading_one": {
     "message": "Typography · {0}",
     "description": "Side panel, Page tab: heading of the font list; {0} is the number of font families found."
@@ -297,10 +257,6 @@
   "page_font_likely": {
     "message": "Likely",
     "description": "Side panel, Page tab: badge next to a font name when the font is a best guess. One short word."
-  },
-  "page_view_on_google_fonts": {
-    "message": "View on Google Fonts",
-    "description": "Side panel, Page tab: link to the font's Google Fonts page. Keep 'Google Fonts' untranslated."
   },
   "page_more_sizes_one": {
     "message": "+{0}",
@@ -497,18 +453,6 @@
   "cmd_empty": {
     "message": "No commands available",
     "description": "Command menu: shown when there are no commands."
-  },
-  "cmd_footer_navigate": {
-    "message": "navigate",
-    "description": "Command menu footer: follows the up/down arrow key icons. One short lowercase word."
-  },
-  "cmd_footer_run": {
-    "message": "run",
-    "description": "Command menu footer: follows the Enter key icon. One short lowercase word."
-  },
-  "cmd_footer_close": {
-    "message": "close",
-    "description": "Command menu footer: follows the Esc key. One short lowercase word."
   },
   "styleguide_default_title": {
     "message": "Style guide",
@@ -1174,10 +1118,6 @@
     "message": "Swap text and background",
     "description": "Tooltip and screen-reader label of the swap icon button."
   },
-  "contrast_apca_use": {
-    "message": "APCA: {0}",
-    "description": "Line under the contrast readout. {0} is a usage hint from apca_use_* (e.g. 'Body text from 18px'). Keep APCA untranslated."
-  },
   "contrast_check_aa_body": {
     "message": "AA body",
     "description": "Pass/fail row: WCAG AA for body (normal) text. Keep 'AA'. Very short."
@@ -1362,10 +1302,6 @@
     "message": "Copied colour",
     "description": "Brief toast in the popup after a colour value is copied to the clipboard. Very short."
   },
-  "popup_open_workspace_label": {
-    "message": "Open workspace panel",
-    "description": "Accessible label and tooltip for the panel icon button in the popup header that opens the side panel."
-  },
   "popup_settings_label": {
     "message": "Settings",
     "description": "Accessible label and tooltip for the gear icon button in the popup header."
@@ -1378,25 +1314,17 @@
     "message": "Pick a colour",
     "description": "Title on the large colour picker tool button in the popup. Keep under about 16 characters."
   },
-  "popup_tool_pick_sub": {
-    "message": "Click any pixel",
-    "description": "Hint under popup_tool_pick_title on the colour picker tool button. Keep under about 18 characters."
-  },
   "popup_tool_font_title": {
     "message": "Inspect a font",
     "description": "Title on the large font inspector tool button in the popup. Keep under about 16 characters."
   },
-  "popup_tool_font_sub": {
-    "message": "Hover any text",
-    "description": "Hint under popup_tool_font_title on the font inspector tool button. Keep under about 18 characters."
+  "page_default_note": {
+    "message": "Found on the page",
+    "description": "Note on a colour or font that Pickit read from the current page by itself, shown until the user picks one"
   },
   "popup_empty_colours": {
     "message": "Colours you pick appear here, ready to copy in any format.",
     "description": "Empty-state text in the popup before any colour has been picked."
-  },
-  "popup_latest_colour_label": {
-    "message": "Latest colour",
-    "description": "Screen-reader label for the popup section showing the most recently picked colour."
   },
   "popup_latest_copy_title": {
     "message": "Copy in your default format",
@@ -1478,10 +1406,6 @@
     "message": "Shortcut {0}",
     "description": "Screen-reader label for a keyboard shortcut shown on a welcome step card. {0} is the key combination, e.g. Alt+Shift+C."
   },
-  "welcome_kicker": {
-    "message": "Welcome to Pickit",
-    "description": "Small uppercase line above the main heading on the welcome page. Pickit is the product name; do not translate."
-  },
   "welcome_title_lead": {
     "message": "Any colour. Any font.",
     "description": "First part of the large welcome page heading, shown in normal colour. Followed by welcome_title_accent."
@@ -1489,10 +1413,6 @@
   "welcome_title_accent": {
     "message": "Right at your fingertips.",
     "description": "Second part of the large welcome page heading, shown in the accent colour after welcome_title_lead."
-  },
-  "welcome_lead": {
-    "message": "Three things to know, then you are set.",
-    "description": "Intro line under the welcome page heading, introducing the three step cards."
   },
   "welcome_tip_pin": {
     "message": "Tip: click the puzzle icon in Chrome's toolbar and pin Pickit so it is always one click away.",
@@ -1570,17 +1490,9 @@
     "message": "{0} palettes",
     "description": "Settings page: count phrase inserted into the backup banner and restore toast. {0} is the number. Plural form."
   },
-  "settings_eyebrow": {
-    "message": "Preferences",
-    "description": "Settings page: small uppercase label above the page heading. One or two words."
-  },
   "settings_heading": {
     "message": "Pickit settings",
     "description": "Settings page: main page heading. Pickit is the product name; do not translate it."
-  },
-  "settings_intro": {
-    "message": "Tune how colours are copied, how Pickit looks and what it remembers.",
-    "description": "Settings page: one-sentence introduction under the page heading."
   },
   "settings_version_badge": {
     "message": "Version {0}",
@@ -1822,13 +1734,13 @@
     "message": "Sponsored by",
     "description": "Sponsor credit label shown before the sponsor name (popup, side panel, settings, welcome page)"
   },
-  "sponsor_tagline": {
+  "sponsor_toolenhancer": {
     "message": "Free online tools for images, video, audio and PDFs. Files stay in your browser.",
     "description": "One-line description of the sponsor ToolEnhancer, on the settings and welcome cards"
   },
-  "sponsor_tagline_short": {
-    "message": "Free tools for images, PDFs and more",
-    "description": "Very short description of the sponsor for a single footer line (max ~40 characters)"
+  "sponsor_calcdigit": {
+    "message": "Free online calculators for finance, health, maths, conversions and everyday questions.",
+    "description": "One-line description of the sponsor CalcDigit, on the settings and welcome pages"
   },
   "sponsor_cta": {
     "message": "Visit",

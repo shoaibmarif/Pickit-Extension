@@ -6,6 +6,7 @@ import { fontCss, inspectElement, lineHeightLabel, resetFontCaches, weightName, 
 import { t } from '../i18n';
 import { COLOR_FORMATS, formatColor, nearestColorName, parseColor, rgbToHex, type ColorFormat } from '../color';
 import { addFont, saveFont, type Settings } from '../storage';
+import { saved } from './context';
 import { copyText, h, hintBar, swatch, type Shell } from './shell';
 
 const CARD_WIDTH = 280;
@@ -28,7 +29,6 @@ function icon(paths: string[]): SVGSVGElement {
 }
 const ICON_CLOSE = ['M18 6L6 18', 'M6 6l12 12'];
 const ICON_EXTERNAL = ['M14 4h6v6', 'M20 4l-9 9', 'M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5'];
-const ICON_BOOKMARK = ['M6 4h12v16l-6-4-6 4z'];
 const BLOCKED_EVENTS = ['mousedown', 'mouseup', 'pointerdown', 'pointerup', 'dblclick', 'auxclick', 'contextmenu'];
 
 /** Starts the font inspector. Returns a function that stops it. */
@@ -108,7 +108,7 @@ export function startFontInspector(shell: Shell, settings: Settings, onDone: () 
     if (!info) return;
     const font = info;
 
-    const sample = h('div', { class: 'pk-sample', 'aria-hidden': 'true' }, 'Ag');
+    const sample = h('div', { class: 'pk-sample', 'aria-hidden': 'true' }, 'Aa');
     sample.style.fontFamily = font.stack;
     sample.style.fontWeight = String(font.weight);
     sample.style.fontStyle = font.style;
@@ -139,7 +139,7 @@ export function startFontInspector(shell: Shell, settings: Settings, onDone: () 
       'div',
       { class: 'pk-grid' },
       cell(t('overlay_font_row_size'), `${font.size}px`),
-      cell(t('overlay_font_row_weight'), `${font.weight} · ${weightName(font.weight)}`),
+      cell(t('overlay_font_row_weight'), `${font.weight} ${weightName(font.weight)}`),
       cell(t('overlay_font_row_line_height'), lineHeightLabel(font)),
       cell(t('overlay_font_row_letter_spacing'), font.letterSpacing === 'normal' ? t('font_letter_spacing_normal') : font.letterSpacing),
       font.style !== 'normal' ? cell(t('overlay_font_row_style'), font.style) : null,
@@ -152,9 +152,9 @@ export function startFontInspector(shell: Shell, settings: Settings, onDone: () 
       copyCss.addEventListener('click', async () => {
         if (await copyText(fontCss(font))) shell.toast({ title: t('overlay_font_toast_copied_css'), sub: font.family });
       });
-      const saveButton = h('button', { class: 'pk-btn', type: 'button' }, icon(ICON_BOOKMARK), t('overlay_font_save'));
+      const saveButton = h('button', { class: 'pk-btn', type: 'button' }, t('overlay_font_save'));
       saveButton.addEventListener('click', async () => {
-        await saveFont(font);
+        if (!(await saved(saveFont(font)))) return;
         shell.toast({ title: t('overlay_font_toast_saved'), sub: font.family });
       });
       const actions = h('div', { class: 'pk-actions' }, copyCss, saveButton);
@@ -210,7 +210,7 @@ export function startFontInspector(shell: Shell, settings: Settings, onDone: () 
     pinned = next;
     renderCard();
     place();
-    if (pinned && info) void addFont(info);
+    if (pinned && info) void saved(addFont(info));
   }
 
   const onMove = (e: MouseEvent) => {

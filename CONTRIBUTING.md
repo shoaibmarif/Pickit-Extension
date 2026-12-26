@@ -4,7 +4,7 @@ Thanks for helping. Bug reports, translations and pull requests are all welcome.
 
 ## Reporting a bug
 
-Open an issue at https://github.com/Toolvanta/Pickit/issues with:
+Open an issue at https://github.com/shoaibmarif/Pickit-Extension/issues with:
 
 - what you did, what you expected and what happened
 - the page URL (if public), your Chrome version and Pickit version (Settings shows it)

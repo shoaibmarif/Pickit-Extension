@@ -7,29 +7,34 @@
 **Color picker & font detector for Chrome.**
 Pick any colour, detect any font, check contrast and export palettes, without leaving the page.
 
-[![GitHub](https://img.shields.io/badge/GitHub-Toolvanta%2FPickit-181717?logo=github)](https://github.com/Toolvanta/Pickit)
+[![GitHub](https://img.shields.io/badge/GitHub-shoaibmarif%2FPickit--Extension-181717?logo=github)](https://github.com/shoaibmarif/Pickit-Extension)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Shoaib%20Arif-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/shoaibmarif/)
 [![Portfolio](https://img.shields.io/badge/Portfolio-shoaibarif.vercel.app-111111?logo=vercel)](https://shoaibarif.vercel.app/)
 ![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white)
 ![Languages](https://img.shields.io/badge/languages-10-5B5BD6)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-<img src="store/promo/marquee-1400x560.png" alt="Pickit popup and side panel" />
+<img src="store/promo/marquee-1400x560.png" alt="Pickit: any colour, any font, one click. The popup and the side panel." />
 
 </div>
 
-## Sponsor
+## Sponsors
 
-Pickit is sponsored by **[ToolEnhancer](https://toolenhancer.com/)**: free online tools for images,
-video, audio and PDFs that run right in your browser.
+Pickit is sponsored by:
+
+| | |
+|---|---|
+| **[ToolEnhancer](https://toolenhancer.com)** | Free online tools for images, video, audio and PDFs that run right in your browser. |
+| **[CalcDigit](https://calcdigit.com)** | Free online calculators for finance, health, maths, conversions and everyday questions. |
 
 ## Features
 
 | | |
 |---|---|
 | **Colour picker** | Pixel-perfect loupe, Shift+click to pick several, pick from anywhere on screen. Copy as HEX, RGB, HSL or OKLCH. Finds the CSS variable behind a colour. |
-| **Font detector** | Hover any text for family, size, weight, line height, letter spacing and colour. Knows Google, Adobe and self-hosted fonts. Copy the CSS in one click. |
+| **Font detector** | Hover any text for family, size, weight, line height, letter spacing and colour. Knows Google, Adobe and self-hosted fonts. Copy the CSS in one click, from the page or the side panel. |
 | **Side panel workspace** | History with favourites and search, shade scales (50 to 950), harmonies, page scan with a downloadable style guide. |
+| **Instant page summary** | Open Pickit and the page's main colour and font are already there, until you pick your own. |
 | **Contrast checker** | WCAG 2 and APCA side by side, one-click fixes to reach AA or AAA, colour-blindness previews. |
 | **Palettes** | Export as CSS, SCSS, Tailwind, design tokens (W3C), JSON or SVG. Optional Chrome sync, backup and restore. |
 | **Private** | Reads a page only when you invoke it. No account, no analytics, no server. |
@@ -37,11 +42,12 @@ video, audio and PDFs that run right in your browser.
 
 ## Screenshots
 
+![Pick any colour on any page: the magnifier on a website](store/screenshots/1-pick-colours.png)
+
 | | |
 |---|---|
-| ![Pick colours](store/screenshots/1-pick-colours.png) | ![Detect fonts](store/screenshots/2-detect-fonts.png) |
-| ![Workspace](store/screenshots/3-workspace.png) | ![Contrast](store/screenshots/4-contrast.png) |
-| ![Palettes](store/screenshots/5-palettes.png) | |
+| ![Read any font in one click: the font card on a website](store/screenshots/2-detect-fonts.png) | ![The popup and the side panel next to each other](store/screenshots/3-workspace.png) |
+| ![The contrast checker before and after a one-click fix](store/screenshots/4-contrast.png) | ![The page scan and the palettes with their export](store/screenshots/5-palettes.png) |
 
 ## Install
 
@@ -50,14 +56,18 @@ video, audio and PDFs that run right in your browser.
 **From source:**
 
 ```bash
-git clone https://github.com/Toolvanta/Pickit.git
-cd Pickit
+git clone https://github.com/shoaibmarif/Pickit-Extension.git
+cd Pickit-Extension
 npm install
 npm run build
 ```
 
 Then open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose
 the `.output/chrome-mv3` folder. Pin Pickit from the puzzle icon in the toolbar.
+
+After pulling changes, run `npm install` and `npm run build` again, then click the reload icon on
+Pickit's card in `chrome://extensions`. A picker that was open during the reload closes by itself;
+start it again to use the new version.
 
 | Shortcut | Action |
 |---|---|
@@ -97,13 +107,14 @@ src/
     color.ts            Colour parsing, formats, WCAG/APCA contrast, OKLCH, vision simulation
     fonts.ts            Font detection and font CSS
     scan.ts             Whole-page colour and font scan
+    page-default.ts     Which colour and font to show before anything is picked
     storage.ts          Typed chrome.storage wrapper and history rules
     sync.ts             Palette/favourite sync rules (pure)
     sync-engine.ts      Wires sync to storage events in the background worker
     backup.ts           Backup file format and validation
     export.ts           Palette export (CSS, SCSS, Tailwind, tokens, JSON, SVG)
     i18n.ts             Translation helper (t, tp) and right-to-left support
-    config.ts           Product constants: shortcuts, sponsor, maker links
+    config.ts           Product constants: shortcuts, sponsors, maker links
     overlay/            In-page picker: shadow-DOM shell, colour loupe, font card
   entrypoints/          One folder per extension page
     background.ts       Service worker: injects the overlay, captures, relays, sync
@@ -161,23 +172,25 @@ All text lives in `public/_locales/<lang>/messages.json`. Never hard-code Englis
 
 1. Create `src/entrypoints/sidepanel/MyTab.tsx`.
 2. Register it in `TABS` and the tab switch in `src/entrypoints/sidepanel/App.tsx`, and add a command to the command menu there.
-3. Update the five-column grid in `.tabs` (`src/entrypoints/sidepanel/style.css`) if you add a sixth tab.
 
 ### Store screenshots
 
-Edit the copy or layout in `scripts/store/scenes.html`, then run `npm run store`. The script
-uses your installed Chrome (set `CHROME_PATH` if it is somewhere else).
+Each image is one flat colour with the real interface on top. Edit the copy, colours or layout in
+`SCENES` in `scripts/store/scenes.html`, then run `npm run store`; the images above update too. The
+script uses your installed Chrome (set `CHROME_PATH` if it is somewhere else).
 
-### Sponsor or maker links
+### Sponsors or maker links
 
-Change `SPONSOR` and `CREATOR` in `src/core/config.ts`. They appear only on Pickit's own
-pages, never on websites, as Chrome Web Store policy requires.
+Edit `SPONSORS` and `CREATOR` in `src/core/config.ts`. A new sponsor also needs a one-line
+description: add a `sponsor_<id>` key to every locale and list it in `TAGLINES` in
+`src/ui/sponsor.tsx`. Sponsors appear only on Pickit's own pages, never on websites, as Chrome Web Store policy requires.
 
 ## Design principles
 
 - **Invoke, don't watch.** Nothing runs on a page until the user starts a picker there.
 - **Stay out of the page.** The overlay lives in a closed shadow root and works under strict CSP.
-- **The picked colour is the accent.** The UI is neutral; the colour you inspect tints it.
+- **The picked colour is the design.** It fills the popup and side panel edge to edge; everything
+  around it is neutral grey, hairlines and space, in light and dark.
 - **Every string translatable, every control reachable by keyboard.**
 
 ## Privacy
@@ -198,11 +211,14 @@ Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 [MIT](LICENSE) © Shoaib Arif
 
+The interface uses the [Onest](https://fontsource.org/fonts/onest) typeface, bundled with the
+extension under the SIL Open Font License.
+
 ## Author
 
 Made by **Shoaib Arif**:
 [Portfolio](https://shoaibarif.vercel.app/) ·
 [LinkedIn](https://www.linkedin.com/in/shoaibmarif/) ·
-[GitHub](https://github.com/Toolvanta/Pickit-Extension)
+[GitHub](https://github.com/shoaibmarif/Pickit-Extension)
 
-Sponsored by [ToolEnhancer](https://toolenhancer.com/).
+Sponsored by [ToolEnhancer](https://toolenhancer.com) and [CalcDigit](https://calcdigit.com).

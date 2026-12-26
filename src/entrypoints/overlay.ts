@@ -4,6 +4,7 @@
 import { browser } from 'wxt/browser';
 import { defineUnlistedScript } from 'wxt/utils/define-unlisted-script';
 import type { OverlayRequest, PickMode, ScanResponse } from '@/core/messages';
+import { contextAlive } from '@/core/overlay/context';
 import { startFontInspector } from '@/core/overlay/font-inspector';
 import { startColorPicker } from '@/core/overlay/loupe';
 import { getShell } from '@/core/overlay/shell';
@@ -17,14 +18,8 @@ declare global {
   }
 }
 
-/** False once the extension has been updated or reloaded and this copy is orphaned. */
-function contextAlive(): boolean {
-  try {
-    return Boolean(browser.runtime?.id);
-  } catch {
-    return false;
-  }
-}
+/** How often an open picker checks that the extension is still there. */
+const ALIVE_CHECK_MS = 1000;
 
 export default defineUnlistedScript(() => {
   // The worker pings before injecting, but guard against a double injection. A copy left
@@ -48,7 +43,13 @@ export default defineUnlistedScript(() => {
     const shell = getShell();
     shell.setTheme(settings.theme);
     let stop: (() => void) | null = null;
+    // If Pickit is updated or reloaded now, nothing else can close this picker, and it would
+    // go on swallowing clicks on the page.
+    const watch = setInterval(() => {
+      if (!contextAlive()) stop?.();
+    }, ALIVE_CHECK_MS);
     const onDone = () => {
+      clearInterval(watch);
       // Only clear the slot if it still belongs to this picker.
       if (stopActive === stop) stopActive = null;
     };

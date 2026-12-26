@@ -1,12 +1,12 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { browser } from 'wxt/browser';
 import { t } from '@/core/i18n';
-import { hexToRgb, nearestColorName } from '@/core/color';
+import { hexToRgb, nearestColorName, readableOn } from '@/core/color';
 import type { BackgroundRequest, PickMode, StartResponse } from '@/core/messages';
 import { copy, IconButton, inDefaultFormat, toast, Toaster } from '@/ui/components';
 import { CommandMenu, type Command } from '@/ui/command-menu';
+import { usePageDefault } from '@/ui/page-default';
 import { useLiveAccent, useShortcuts, useStored, useTheme } from '@/ui/hooks';
-import { Icon, type IconName } from '@/ui/icons';
 import { AccessBanner } from './Access';
 import { Colors } from './Colors';
 import { Contrast } from './Contrast';
@@ -18,41 +18,36 @@ import { CreatorIcons, SponsorLine } from '@/ui/sponsor';
 type Tab = 'colors' | 'fonts' | 'page' | 'contrast' | 'palettes';
 
 // Labels are getters so the text is looked up in the browser's language when rendered.
-const TABS: { id: Tab; readonly label: string; icon: IconName }[] = [
+const TABS: { id: Tab; readonly label: string }[] = [
   {
     id: 'colors',
     get label() {
       return t('panel_tab_colors');
     },
-    icon: 'pipette',
   },
   {
     id: 'fonts',
     get label() {
       return t('panel_tab_fonts');
     },
-    icon: 'type',
   },
   {
     id: 'page',
     get label() {
       return t('panel_tab_page');
     },
-    icon: 'page',
   },
   {
     id: 'contrast',
     get label() {
       return t('panel_tab_contrast');
     },
-    icon: 'contrast',
   },
   {
     id: 'palettes',
     get label() {
       return t('panel_tab_palettes');
     },
-    icon: 'palette',
   },
 ];
 
@@ -66,13 +61,15 @@ export function App() {
   const shortcuts = useShortcuts();
   const [settings, setSettings] = useStored('settings');
   const [colors] = useStored('colors');
+  const [fonts] = useStored('fonts');
+  const page = usePageDefault(colors, fonts);
   const [tab, setTab] = useState<Tab>('colors');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [pair, setPair] = useState<ContrastPair>({ fg: '#17171F', bg: '#FFFFFF' });
   /** A picker that failed because the side panel had no access to the tab. */
   const [blockedMode, setBlockedMode] = useState<PickMode | null>(null);
 
-  const current = colors.find((color) => color.id === selectedId) ?? colors[0];
+  const current = colors.find((color) => color.id === selectedId) ?? page.color;
   const currentRgb = current ? hexToRgb(current.hex) : null;
   // The whole panel borrows the colour being inspected.
   useLiveAccent(current?.hex, settings.theme);
@@ -96,8 +93,6 @@ export function App() {
   useEffect(() => {
     body.current?.scrollTo({ top: 0 });
   }, [tab]);
-
-  const tabStyle = { '--pk-tab-index': Math.max(0, TABS.findIndex((item) => item.id === tab)) } as CSSProperties;
 
   async function startPicker(mode: PickMode) {
     const [active] = await browser.tabs.query({ active: true, currentWindow: true });
@@ -160,50 +155,17 @@ export function App() {
     <div className="panel">
       <header className="panel-head">
         <div className="row between brand-row">
-          <div className="row">
-            <span className="brand-mark">
-              <img src="/icon/32.png" width="20" height="20" alt="" />
-            </span>
-            <h2 className="brand-name">Pickit</h2>
-          </div>
-          <div className="row">
+          <h1 className="brand">
+            <img src="/icon/32.png" width="20" height="20" alt="" />
+            Pickit
+          </h1>
+          <div className="row" style={{ gap: 0 }}>
             <CommandMenu commands={commands} />
             <IconButton icon="settings" label={t('panel_settings')} onClick={() => void browser.runtime.openOptionsPage()} />
           </div>
         </div>
 
-        {/* The Colours tab shows the selected colour in full; elsewhere a slim bar keeps it in reach. */}
-        {current && tab !== 'colors' && (
-          <div key={current.id} className="context">
-            <button
-              type="button"
-              className="context-main"
-              title={t('panel_context_show_in_colors')}
-              onClick={() => setTab('colors')}
-            >
-              <span className="context-swatch" style={{ backgroundColor: current.hex }} aria-hidden="true" />
-              <span className="context-name truncate">{currentRgb ? nearestColorName(currentRgb) : current.hex}</span>
-              <span className="context-token mono truncate">{current.token ?? inDefaultFormat(current.hex, settings)}</span>
-            </button>
-            <IconButton
-              icon="copy"
-              label={t('panel_context_copy_colour')}
-              onClick={() => void copy(inDefaultFormat(current.hex, settings), t('panel_toast_copied_colour'))}
-            />
-            {tab !== 'contrast' && (
-              <IconButton
-                icon="contrast"
-                label={t('panel_context_check_contrast')}
-                onClick={() => {
-                  setPair((value) => ({ ...value, fg: current.hex }));
-                  setTab('contrast');
-                }}
-              />
-            )}
-          </div>
-        )}
-
-        <nav className="tabs" aria-label={t('panel_tabs_aria')} style={tabStyle}>
+        <nav className="tabs" aria-label={t('panel_tabs_aria')}>
           {TABS.map((item) => (
             <button
               key={item.id}
@@ -212,14 +174,34 @@ export function App() {
               aria-current={tab === item.id ? 'page' : undefined}
               onClick={() => setTab(item.id)}
             >
-              <span className="tab-inner">
-                <Icon name={item.icon} size={16} />
-                <span>{item.label}</span>
-              </span>
+              {item.label}
             </button>
           ))}
-          <span className="tab-indicator" aria-hidden="true" />
         </nav>
+
+        {/* The selected colour stays under the tabs: in full on Colours, as a slim band elsewhere.
+            Contrast has its own two colours there. */}
+        {current && currentRgb && tab !== 'colors' && tab !== 'contrast' && (
+          <div className="context" style={{ backgroundColor: current.hex, color: readableOn(currentRgb) }}>
+            <button type="button" className="context-main" title={t('panel_context_show_in_colors')} onClick={() => setTab('colors')}>
+              <span className="context-name truncate">{nearestColorName(currentRgb)}</span>
+              <span className="value truncate">{current.token ?? inDefaultFormat(current.hex, settings)}</span>
+            </button>
+            <IconButton
+              icon="copy"
+              label={t('panel_context_copy_colour')}
+              onClick={() => void copy(inDefaultFormat(current.hex, settings), t('panel_toast_copied_colour'))}
+            />
+            <IconButton
+              icon="contrast"
+              label={t('panel_context_check_contrast')}
+              onClick={() => {
+                setPair((value) => ({ ...value, fg: current.hex }));
+                setTab('contrast');
+              }}
+            />
+          </div>
+        )}
       </header>
 
       <main className="panel-body" ref={body}>
@@ -237,7 +219,8 @@ export function App() {
           <Colors
             settings={settings}
             onPickFromPage={() => void startPicker('color')}
-            selectedId={selectedId}
+            current={current}
+            ready={page.ready}
             onSelect={setSelectedId}
             onContrast={(role, hex) => {
               setPair((currentPair) => ({ ...currentPair, [role]: hex }));
@@ -245,7 +228,7 @@ export function App() {
             }}
           />
         )}
-        {tab === 'fonts' && <Fonts />}
+        {tab === 'fonts' && <Fonts current={page.font} onInspect={() => void startPicker('font')} />}
         {tab === 'page' && <Page settings={settings} />}
         {tab === 'contrast' && <Contrast pair={pair} onChange={setPair} />}
         {tab === 'palettes' && <Palettes settings={settings} />}

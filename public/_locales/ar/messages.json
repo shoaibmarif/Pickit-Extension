@@ -56,15 +56,6 @@
   "fonts_remove": {
     "message": "إزالة"
   },
-  "fonts_eyebrow_library": {
-    "message": "مكتبة الخطوط"
-  },
-  "fonts_heading_recent": {
-    "message": "تم فحصها مؤخرًا"
-  },
-  "fonts_heading_saved": {
-    "message": "الخطوط المحفوظة"
-  },
   "fonts_search_label": {
     "message": "البحث في الخطوط"
   },
@@ -131,14 +122,8 @@
   "fonts_saved_toast": {
     "message": "تم الحفظ في خطوطك"
   },
-  "page_loading_eyebrow": {
-    "message": "فحص الصفحة"
-  },
   "page_loading_heading": {
     "message": "جارٍ قراءة هذه الصفحة"
-  },
-  "page_loading_badge": {
-    "message": "جارٍ العمل"
   },
   "page_restricted_title": {
     "message": "لا يمكن فحص هذه الصفحة"
@@ -173,20 +158,11 @@
   "page_style_guide_downloaded": {
     "message": "تم تنزيل دليل الأنماط"
   },
-  "page_current_eyebrow": {
-    "message": "الصفحة الحالية"
-  },
   "page_this_page": {
     "message": "هذه الصفحة"
   },
   "page_rescan": {
     "message": "تحديث"
-  },
-  "page_fingerprint_heading": {
-    "message": "البصمة اللونية"
-  },
-  "page_fingerprint_hint": {
-    "message": "انقر على لون لنسخه"
   },
   "page_copied_colour": {
     "message": "تم نسخ اللون"
@@ -199,9 +175,6 @@
   },
   "page_copied_css_variables": {
     "message": "تم نسخ متغيرات CSS"
-  },
-  "page_palette_eyebrow": {
-    "message": "اللوحة المستخرجة"
   },
   "page_colours_heading_zero": {
     "message": "الألوان · {0}"
@@ -263,9 +236,6 @@
   "page_uses_count_other": {
     "message": "{0}×"
   },
-  "page_type_eyebrow": {
-    "message": "النظام الطباعي"
-  },
   "page_typography_heading_zero": {
     "message": "الخطوط · {0}"
   },
@@ -286,9 +256,6 @@
   },
   "page_font_likely": {
     "message": "مرجَّح"
-  },
-  "page_view_on_google_fonts": {
-    "message": "عرض على Google Fonts"
   },
   "page_more_sizes_zero": {
     "message": "+{0}"
@@ -472,15 +439,6 @@
   },
   "cmd_empty": {
     "message": "لا توجد أوامر متاحة"
-  },
-  "cmd_footer_navigate": {
-    "message": "تنقّل"
-  },
-  "cmd_footer_run": {
-    "message": "تشغيل"
-  },
-  "cmd_footer_close": {
-    "message": "إغلاق"
   },
   "styleguide_default_title": {
     "message": "دليل الأنماط"
@@ -1016,9 +974,6 @@
   "contrast_swap": {
     "message": "تبديل النص والخلفية"
   },
-  "contrast_apca_use": {
-    "message": "APCA: {0}"
-  },
   "contrast_check_aa_body": {
     "message": "AA أساسي"
   },
@@ -1157,9 +1112,6 @@
   "popup_toast_copied_colour": {
     "message": "تم نسخ اللون"
   },
-  "popup_open_workspace_label": {
-    "message": "فتح لوحة مساحة العمل"
-  },
   "popup_settings_label": {
     "message": "الإعدادات"
   },
@@ -1169,20 +1121,14 @@
   "popup_tool_pick_title": {
     "message": "اختيار لون"
   },
-  "popup_tool_pick_sub": {
-    "message": "انقر على أي بكسل"
-  },
   "popup_tool_font_title": {
     "message": "فحص خط"
   },
-  "popup_tool_font_sub": {
-    "message": "مرّر فوق أي نص"
+  "page_default_note": {
+    "message": "موجود في الصفحة"
   },
   "popup_empty_colours": {
     "message": "تظهر هنا الألوان التي تختارها، جاهزة للنسخ بأي تنسيق."
-  },
-  "popup_latest_colour_label": {
-    "message": "آخر لون"
   },
   "popup_latest_copy_title": {
     "message": "النسخ بالتنسيق الافتراضي"
@@ -1244,17 +1190,11 @@
   "welcome_shortcut_label": {
     "message": "الاختصار {0}"
   },
-  "welcome_kicker": {
-    "message": "مرحبًا بك في Pickit"
-  },
   "welcome_title_lead": {
     "message": "أي لون. أي خط."
   },
   "welcome_title_accent": {
     "message": "في متناول يدك."
-  },
-  "welcome_lead": {
-    "message": "ثلاثة أشياء تحتاج إلى معرفتها، ثم أنت جاهز."
   },
   "welcome_tip_pin": {
     "message": "نصيحة: انقر على أيقونة قطعة الأحجية في شريط أدوات Chrome وثبّت Pickit ليكون دائمًا على بُعد نقرة واحدة."
@@ -1349,14 +1289,8 @@
   "settings_count_palettes_other": {
     "message": "{0} لوحة"
   },
-  "settings_eyebrow": {
-    "message": "التفضيلات"
-  },
   "settings_heading": {
     "message": "إعدادات Pickit"
-  },
-  "settings_intro": {
-    "message": "اضبط طريقة نسخ الألوان، ومظهر Pickit، وما يتذكره."
   },
   "settings_version_badge": {
     "message": "الإصدار {0}"
@@ -1550,11 +1484,11 @@
   "sponsor_label": {
     "message": "برعاية"
   },
-  "sponsor_tagline": {
+  "sponsor_toolenhancer": {
     "message": "أدوات مجانية عبر الإنترنت للصور والفيديو والصوت وملفات PDF. تبقى ملفاتك في متصفحك."
   },
-  "sponsor_tagline_short": {
-    "message": "أدوات مجانية للصور وملفات PDF والمزيد"
+  "sponsor_calcdigit": {
+    "message": "حاسبات مجانية عبر الإنترنت للمال والصحة والرياضيات والتحويلات والأسئلة اليومية."
   },
   "sponsor_cta": {
     "message": "زيارة"

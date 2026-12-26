@@ -3,7 +3,8 @@ import { hexToRgb, nearestColorName, readableOn, rgbToHex, rgbToOklab, shades, t
 import { exportColors, slug } from '@/core/export';
 import { isEnabled } from '@/core/features';
 import { t, tp } from '@/core/i18n';
-import { addColor, newId, toggleColorFavorite, type Settings } from '@/core/storage';
+import { isFromPage } from '@/core/page-default';
+import { addColor, newId, toggleColorFavorite, type ColorEntry, type Settings } from '@/core/storage';
 import { ColorFormats, copy, Empty, IconButton, inDefaultFormat, Segmented, timeAgo, toast } from '@/ui/components';
 import { useStored } from '@/ui/hooks';
 import { Icon } from '@/ui/icons';
@@ -60,7 +61,7 @@ function Shades({ rgb, settings }: { rgb: RGB; settings: Settings }) {
           </button>
         ))}
       </div>
-      <div className="row wrap explore-actions">
+      <div className="row wrap">
         <span className="faint small grow">{t('colors_copy_scale_as')}</span>
         <button type="button" className="btn btn-small" onClick={() => void copy(exportColors(name, hexes, 'css', keys), t('colors_toast_copied_css_variables'))}>
           CSS
@@ -81,26 +82,20 @@ export function Colors(props: {
   onContrast: (role: 'fg' | 'bg', hex: string) => void;
   /** Starts the in-page colour picker. App owns it so a failure can show the access prompt. */
   onPickFromPage: () => void;
-  /** Optionally controlled by App so the context header can follow the selection. */
-  selectedId?: string | null;
-  onSelect?: (id: string | null) => void;
+  /** The colour on show: a pick from the history, or the page's main colour. App owns it, as its header shows it too. */
+  current: ColorEntry | undefined;
+  /** False while the page is still being read. */
+  ready: boolean;
+  onSelect: (id: string | null) => void;
 }) {
-  const { settings } = props;
+  const { settings, current, onSelect: select } = props;
   const [colors, setColors, loaded] = useStored('colors');
   const [palettes, setPalettes] = useStored('palettes');
-  const [localSelected, setLocalSelected] = useState<string | null>(null);
   const [confirmClear, setConfirmClear] = useState(false);
   const [query, setQuery] = useState('');
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [explore, setExplore] = useState<Explore>('shades');
 
-  const selectedId = props.selectedId !== undefined ? props.selectedId : localSelected;
-  const select = (id: string | null) => {
-    if (props.onSelect) props.onSelect(id);
-    else setLocalSelected(id);
-  };
-
-  const current = colors.find((c) => c.id === selectedId) ?? colors[0];
   const rgb = current ? hexToRgb(current.hex) : null;
 
   const filteredColors = useMemo(() => {
@@ -154,65 +149,66 @@ export function Colors(props: {
   const ink = rgb ? readableOn(rgb) : '#000000';
 
   return (
-    <div className="stack colors-tab">
-      <div className="capture">
-        <button type="button" className="btn btn-primary btn-lg grow" onClick={props.onPickFromPage}>
+    <div className="stack">
+      {current && rgb && (
+        <section className="hero" style={{ backgroundColor: current.hex, color: ink }} aria-label={t('colors_selected_aria')}>
+          <div className="hero-top">
+            <span className="truncate">
+              {current.origin === 'screen' ? t('colors_origin_screen') : current.origin} · {isFromPage(current) ? t('page_default_note') : timeAgo(current.ts)}
+            </span>
+            <button
+              type="button"
+              className="hero-fav"
+              aria-pressed={Boolean(current.favorite)}
+              aria-label={current.favorite ? t('colors_favorite_remove') : t('colors_favorite_add')}
+              title={current.favorite ? t('colors_favorite_remove') : t('colors_favorite_add')}
+              onClick={() =>
+                // The page's own colour is not in the history yet, so favouriting it adds it.
+                void (isFromPage(current)
+                  ? addColor({ hex: current.hex, origin: current.origin, favorite: true })
+                  : toggleColorFavorite(current.id))
+              }
+            >
+              <Icon name="heart" size={18} />
+            </button>
+          </div>
+          <button
+            type="button"
+            className="hero-copy"
+            title={t('colors_copy_default_format_title')}
+            onClick={() => void copy(inDefaultFormat(current.hex, settings), t('colors_toast_copied_colour'))}
+          >
+            <span className="hero-name">{nearestColorName(rgb)}</span>
+            <span className="hero-value">
+              <span className="value">{inDefaultFormat(current.hex, settings)}</span>
+              {current.token && (
+                <span className="value truncate" title={t('colors_token_match_title', current.token)}>
+                  {current.token}
+                </span>
+              )}
+              <Icon name="copy" />
+            </span>
+          </button>
+        </section>
+      )}
+
+      {loaded && props.ready && !current && (
+        <Empty title={t('colors_empty_title')}>{t('colors_empty_body', t('colors_pick_from_page'))}</Empty>
+      )}
+
+      <div className="row">
+        <button type="button" className="btn btn-primary grow" onClick={props.onPickFromPage}>
           <Icon name="pipette" /> {t('colors_pick_from_page')}
         </button>
         {canScreenPick && (
-          <button type="button" className="btn btn-lg" title={t('colors_screen_pick_title')} onClick={() => void pickFromScreen()}>
+          <button type="button" className="btn" title={t('colors_screen_pick_title')} onClick={() => void pickFromScreen()}>
             <Icon name="monitor" /> {t('colors_screen_pick')}
           </button>
         )}
       </div>
 
-      {loaded && !current && (
-        <Empty icon="pipette" title={t('colors_empty_title')}>
-          {t('colors_empty_body', t('colors_pick_from_page'))}
-        </Empty>
-      )}
-
       {current && rgb && (
-        <section key={current.id} className="hero" aria-label={t('colors_selected_aria')}>
-          <div className="hero-swatch" style={{ backgroundColor: current.hex, color: ink } as CSSProperties}>
-            <div className="hero-swatch-top">
-              {current.token ? (
-                <span className="hero-token mono truncate" title={t('colors_token_match_title', current.token)}>
-                  {current.token}
-                </span>
-              ) : (
-                <span />
-              )}
-              <button
-                type="button"
-                className="hero-fav"
-                aria-pressed={Boolean(current.favorite)}
-                aria-label={current.favorite ? t('colors_favorite_remove') : t('colors_favorite_add')}
-                title={current.favorite ? t('colors_favorite_remove') : t('colors_favorite_add')}
-                onClick={() => void toggleColorFavorite(current.id)}
-              >
-                <Icon name="heart" size={16} />
-              </button>
-            </div>
-            <button
-              type="button"
-              className="hero-copy"
-              title={t('colors_copy_default_format_title')}
-              onClick={() => void copy(inDefaultFormat(current.hex, settings), t('colors_toast_copied_colour'))}
-            >
-              <span className="hero-name">{nearestColorName(rgb)}</span>
-              <span className="hero-value mono">
-                {inDefaultFormat(current.hex, settings)} <Icon name="copy" size={13} />
-              </span>
-            </button>
-          </div>
-          <div className="hero-sub">
-            <Icon name={current.origin === 'screen' ? 'monitor' : 'page'} size={13} />
-            <span className="truncate">{current.origin === 'screen' ? t('colors_origin_screen') : current.origin}</span>
-            <span aria-hidden="true">·</span>
-            <span className="nowrap">{timeAgo(current.ts)}</span>
-          </div>
-
+        <section className="stack">
           <ColorFormats hex={current.hex} settings={settings} />
 
           <div className="hero-actions">
@@ -231,12 +227,32 @@ export function Colors(props: {
               <option value={NEW_PALETTE}>{t('colors_new_palette_option')}</option>
             </select>
             <button type="button" className="btn" title={t('colors_as_text_title')} onClick={() => props.onContrast('fg', current.hex)}>
-              <Icon name="type" size={14} /> {t('colors_as_text')}
+              {t('colors_as_text')}
             </button>
             <button type="button" className="btn" title={t('colors_as_bg_title')} onClick={() => props.onContrast('bg', current.hex)}>
-              <Icon name="layers" size={14} /> {t('colors_as_bg')}
+              {t('colors_as_bg')}
             </button>
           </div>
+        </section>
+      )}
+
+      {current && rgb && (isEnabled('shades') || isEnabled('harmonies')) && (
+        <section className="section" aria-label={t('colors_explore_aria')}>
+          <div className="section-title-row">
+            <h3>{t('colors_explore')}</h3>
+            <div>
+              <Segmented<Explore>
+                label={t('colors_explore')}
+                value={explore}
+                options={[
+                  { value: 'shades', label: t('colors_explore_shades') },
+                  { value: 'harmonies', label: t('colors_explore_harmonies') },
+                ]}
+                onChange={setExplore}
+              />
+            </div>
+          </div>
+          {explore === 'shades' ? <Shades rgb={rgb} settings={settings} /> : <Harmonies hex={current.hex} />}
         </section>
       )}
 
@@ -267,7 +283,7 @@ export function Colors(props: {
               </div>
             ) : (
               <div className="row" style={{ gap: 2 }}>
-                {current && (
+                {current && !isFromPage(current) && (
                   <IconButton
                     icon="trash"
                     label={t('colors_remove_selected')}
@@ -305,8 +321,7 @@ export function Colors(props: {
                 <button
                   key={color.id}
                   type="button"
-                  className="swatch history-swatch"
-                  data-favorite={color.favorite ? 'true' : undefined}
+                  className="swatch"
                   style={{ background: color.hex }}
                   title={
                     color.favorite
@@ -320,7 +335,7 @@ export function Colors(props: {
                 >
                   {color.favorite && (
                     <span className="swatch-fav" style={{ color: readableOn(hexToRgb(color.hex)!) }} aria-hidden="true">
-                      <Icon name="heart" size={10} />
+                      <Icon name="heart" size={11} />
                     </span>
                   )}
                 </button>
@@ -328,26 +343,6 @@ export function Colors(props: {
             </div>
           )}
           <p className="faint small">{t('colors_history_hint')}</p>
-        </section>
-      )}
-
-      {current && rgb && (isEnabled('shades') || isEnabled('harmonies')) && (
-        <section className="section" aria-label={t('colors_explore_aria')}>
-          <div className="section-title-row">
-            <h3>{t('colors_explore')}</h3>
-            <div style={{ width: 190 }}>
-              <Segmented<Explore>
-                label={t('colors_explore')}
-                value={explore}
-                options={[
-                  { value: 'shades', label: t('colors_explore_shades') },
-                  { value: 'harmonies', label: t('colors_explore_harmonies') },
-                ]}
-                onChange={setExplore}
-              />
-            </div>
-          </div>
-          {explore === 'shades' ? <Shades rgb={rgb} settings={settings} /> : <Harmonies hex={current.hex} />}
         </section>
       )}
     </div>

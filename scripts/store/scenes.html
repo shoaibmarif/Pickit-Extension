@@ -9,12 +9,11 @@
       (?scene=…) and saves a PNG at the exact store size. Edit the copy in SCENES below.
     -->
     <style>
-      :root {
-        --ink: #17171c;
-        --ink-2: #52525c;
-        --bg: #f4f4f7;
-        --accent: #5b5bd6;
-        font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI Variable Display', 'Segoe UI', Roboto, sans-serif;
+      /* Like a paint chart: each scene is one flat colour, with the real interface on top. */
+      @font-face {
+        font-family: Onest;
+        src: url('/store/onest.woff2') format('woff2');
+        font-weight: 100 900;
       }
       * {
         box-sizing: border-box;
@@ -23,87 +22,74 @@
       body {
         margin: 0;
         overflow: hidden;
-        background: var(--bg);
-        color: var(--ink);
+        font-family: Onest, system-ui, sans-serif;
       }
       .stage {
         position: relative;
-        display: flex;
-        align-items: center;
-        gap: 48px;
         width: var(--w);
         height: var(--h);
-        padding: 0 64px;
         overflow: hidden;
-        background:
-          radial-gradient(60% 80% at 100% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
-          radial-gradient(50% 60% at 0% 100%, color-mix(in srgb, #2bb3ff 14%, transparent), transparent 70%),
-          var(--bg);
+        background: var(--bg);
+        color: var(--ink);
       }
       .copy {
-        flex: 0 0 380px;
-        display: grid;
-        gap: 18px;
+        position: absolute;
+        inset: 64px auto 56px 64px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        width: var(--copy, 370px);
       }
       .brand {
         display: flex;
         align-items: center;
         gap: 12px;
+        margin-bottom: 36px;
         font-size: 22px;
-        font-weight: 700;
+        font-weight: 600;
         letter-spacing: -0.02em;
       }
       .brand img {
-        width: 40px;
-        height: 40px;
-        border-radius: 10px;
+        width: 44px;
+        height: 44px;
       }
       h1 {
         margin: 0;
-        font-size: 50px;
-        line-height: 1.04;
-        letter-spacing: -0.04em;
+        font-size: var(--title, 58px);
+        font-weight: 600;
+        line-height: 1.02;
+        letter-spacing: -0.045em;
+        text-wrap: balance;
       }
       p {
         margin: 0;
-        color: var(--ink-2);
-        font-size: 19px;
-        line-height: 1.5;
+        font-size: 20px;
+        line-height: 1.45;
+        text-wrap: pretty;
       }
-      ul {
+      /* The scene's own colour, named the way Pickit names it. */
+      .chip {
         display: grid;
-        gap: 10px;
-        margin: 4px 0 0;
-        padding: 0;
-        list-style: none;
+        gap: 2px;
+        margin-top: auto;
         font-size: 16px;
-        color: var(--ink-2);
       }
-      li::before {
-        content: '';
-        display: inline-block;
-        width: 8px;
-        height: 8px;
-        margin-right: 10px;
-        border-radius: 50%;
-        background: var(--accent);
-        vertical-align: 2px;
+      .chip b {
+        font-size: 24px;
+        font-weight: 600;
+        letter-spacing: -0.03em;
       }
       .shots {
-        position: relative;
-        flex: 1;
-        height: 100%;
+        position: absolute;
+        inset: 0;
       }
       .frame {
         position: absolute;
         overflow: hidden;
-        border: 0;
-        border-radius: 16px;
+        border-radius: 10px;
         background: #fff;
-        box-shadow:
-          0 0 0 1px rgb(23 23 28 / 0.08),
-          0 30px 60px -20px rgb(23 23 28 / 0.35),
-          0 8px 20px -8px rgb(23 23 28 / 0.18);
+        transform-origin: 0 0;
+        box-shadow: 0 24px 60px -16px rgb(0 0 0 / 0.45);
       }
       .frame iframe {
         display: block;
@@ -115,55 +101,62 @@
         display: flex;
         align-items: center;
         gap: 7px;
-        height: 34px;
+        height: 38px;
         padding: 0 14px;
-        background: #eceef2;
-        border-bottom: 1px solid #dcdfe5;
+        background: #e8e8e8;
       }
       .window-bar span {
         width: 11px;
         height: 11px;
         border-radius: 50%;
-        background: #d0d3da;
+        background: #c4c4c4;
       }
       .window-bar .url {
         flex: 1;
-        height: 20px;
+        height: 22px;
         margin-left: 14px;
+        padding: 0 10px;
         border-radius: 6px;
         background: #fff;
+        color: #6b6b6b;
+        font-size: 12px;
+        line-height: 22px;
       }
       .browser iframe {
-        height: calc(100% - 34px);
+        height: calc(100% - 38px);
       }
-      /* Promo tiles */
-      .tile {
-        flex-direction: column;
-        justify-content: center;
-        align-items: flex-start;
-        gap: 14px;
-        padding: 0 40px;
-      }
-      .tile .brand {
-        font-size: 40px;
-      }
-      .tile .brand img {
-        width: 64px;
-        height: 64px;
-        border-radius: 16px;
-      }
-      .tile p {
-        font-size: 20px;
-      }
-      .swatches {
+      /* A strip of flat colours along the bottom edge of the promo images. */
+      .strip {
+        position: absolute;
+        inset: auto 0 0;
         display: flex;
-        gap: 8px;
+        height: var(--strip, 56px);
       }
-      .swatches span {
-        width: 34px;
-        height: 34px;
-        border-radius: 9px;
-        box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06);
+      .strip span {
+        flex: 1;
+      }
+      .tile-brand {
+        position: absolute;
+        inset: 44px auto auto 40px;
+        display: flex;
+        align-items: center;
+        gap: 22px;
+      }
+      .tile-brand img {
+        width: 112px;
+        height: 112px;
+      }
+      .tile-brand b {
+        display: block;
+        font-size: 58px;
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: -0.045em;
+      }
+      .tile-brand p {
+        margin-top: 10px;
+        font-size: 18px;
+        line-height: 1.25;
       }
     </style>
   </head>
@@ -172,11 +165,11 @@
     <script type="module">
       // Sample data the framed pages read (same origin as the preview harness).
       const now = Date.now();
-      const c = (hex, i, extra = {}) => ({ id: 'c' + i, hex, ts: now - i * 420000, origin: 'dribbble.com', ...extra });
+      const c = (hex, i, extra = {}) => ({ id: 'c' + i, hex, ts: now - i * 420000, origin: 'lumen.example', ...extra });
       const font = (id, family, extra = {}) => ({
         id,
         ts: now - 60000,
-        origin: 'linear.app',
+        origin: 'lumen.example',
         family,
         certain: true,
         stack: family + ', system-ui, sans-serif',
@@ -192,6 +185,8 @@
         ...extra,
       });
       const seed = {
+        scanHost: 'lumen.example',
+        scanTitle: 'Lumen, design systems that ship',
         settings: { format: 'hex', upperHex: true, theme: 'light', historyLimit: 100, sync: false },
         colors: [
           c('#5B5BD6', 0, { token: '--brand-500', favorite: true }),
@@ -220,57 +215,69 @@
       };
       localStorage.setItem('pickit-preview', JSON.stringify(seed));
 
+      // Frame sizes are the real ones (the popup is 480px wide); `scale` only resizes the picture.
+      // Frames may run off the edge of the image on purpose.
       const SCENES = {
         colour: {
           size: [1280, 800],
+          bg: '#5B5BD6', ink: '#FFFFFF', colourName: 'Slate Blue',
           title: 'Pick any colour on any page',
-          text: 'A pixel-perfect loupe follows your cursor. Click to copy, Shift+click to pick several.',
-          points: ['HEX, RGB, HSL and OKLCH', 'Spots the CSS variable behind a colour', 'Works anywhere on your screen'],
-          frames: [{ kind: 'browser', src: '/store/demo.html', x: 0, y: 60, w: 760, h: 680, run: 'loupe' }],
+          text: 'Point, click, copied. Pickit even finds the CSS variable behind the colour.',
+          frames: [{ url: true, src: '/store/demo.html', x: 500, y: 64, w: 900, h: 800, run: 'loupe' }],
         },
         font: {
           size: [1280, 800],
+          bg: '#FFC53D', ink: '#141414', colourName: 'Gold',
           title: 'Read any font in one click',
-          text: 'Hover any text to see its family, size, weight, line height and colour. Pin it to copy the CSS.',
-          points: ['Knows Google, Adobe and self-hosted fonts', 'Copy CSS or save the font', 'Colour in every format'],
-          frames: [{ kind: 'browser', src: '/store/demo.html', x: 0, y: 60, w: 760, h: 680, run: 'font' }],
+          text: 'Family, size, weight, line height and colour, ready to copy as CSS.',
+          frames: [{ url: true, src: '/store/demo.html', x: 500, y: 64, w: 900, h: 800, run: 'font' }],
         },
         workspace: {
           size: [1280, 800],
-          title: 'A colour workspace in your side panel',
-          text: 'Every pick is kept with shades, harmonies, favourites and search.',
-          points: ['Shade scales from 50 to 950', 'Harmonies in one switch', 'Sync palettes across devices'],
+          bg: '#F76B15', ink: '#141414', colourName: 'Coral',
+          copy: 320,
+          titleSize: 52,
+          title: 'Open it and start copying',
+          text: "Your latest colour and font up front in the popup, everything you picked in the side panel.",
           frames: [
-            { src: '/popup.html', x: 0, y: 150, w: 360, h: 560 },
-            { src: '/sidepanel.html', x: 380, y: 40, w: 380, h: 720 },
+            { src: '/popup.html', x: 430, y: 64, w: 480, h: 508, scale: 0.92 },
+            { src: '/sidepanel.html', x: 896, y: 64, w: 380, h: 860, scale: 0.92 },
           ],
         },
         contrast: {
           size: [1280, 800],
-          title: 'Contrast you can trust',
-          text: 'WCAG 2 and APCA side by side, one-click fixes, and colour-blindness previews.',
-          points: ['Smallest change that passes AA or AAA', 'Protanopia, deuteranopia, tritanopia', 'Live text preview'],
-          frames: [{ src: '/sidepanel.html', x: 190, y: 40, w: 380, h: 720, run: 'contrast' }],
+          bg: '#17171C', ink: '#FFFFFF', colourName: 'Black',
+          copy: 330,
+          title: 'Contrast that passes',
+          text: 'WCAG 2 and APCA side by side, with the smallest change that gets you to AA or AAA.',
+          frames: [
+            { src: '/sidepanel.html', x: 440, y: 64, w: 380, h: 860, run: 'contrast' },
+            { src: '/sidepanel.html', x: 844, y: 64, w: 380, h: 860, run: 'contrast-fixed' },
+          ],
         },
         palettes: {
           size: [1280, 800],
+          bg: '#E5484D', ink: '#141414', colourName: 'Crimson',
+          copy: 330,
           title: 'Palettes ready for your code',
-          text: 'Group colours, then export them as CSS, SCSS, Tailwind, design tokens, JSON or SVG.',
-          points: ['Scan a whole page for its colours', 'Backup and restore', 'In 10 languages'],
+          text: 'Scan a page for its colours, then export CSS, SCSS, Tailwind, tokens, JSON or SVG.',
           frames: [
-            { src: '/sidepanel.html', x: 0, y: 40, w: 380, h: 720, run: 'palettes' },
-            { src: '/sidepanel.html', x: 400, y: 80, w: 380, h: 640, run: 'page' },
+            { src: '/sidepanel.html', x: 440, y: 64, w: 380, h: 860, run: 'page' },
+            { src: '/sidepanel.html', x: 844, y: 64, w: 380, h: 860, run: 'palettes' },
           ],
         },
-        tile: { size: [440, 280], tile: true },
+        tile: { size: [440, 280], bg: '#141414', ink: '#FFFFFF', tile: true },
         marquee: {
           size: [1400, 560],
-          title: 'Colours and fonts, picked in a click',
-          text: 'Pick colours, detect fonts, check contrast and export palettes.',
-          points: [],
+          bg: '#141414', ink: '#FFFFFF',
+          copy: 440,
+          titleSize: 64,
+          title: 'Any colour. Any font. One click.',
+          text: 'Colour picker and font detector for Chrome.',
+          strip: true,
           frames: [
-            { src: '/popup.html', x: 40, y: 50, w: 360, h: 470 },
-            { src: '/sidepanel.html', x: 420, y: 24, w: 380, h: 536 },
+            { src: '/popup.html', x: 560, y: 56, w: 480, h: 548, scale: 0.82 },
+            { src: '/sidepanel.html', x: 984, y: 56, w: 380, h: 700, scale: 0.94 },
           ],
         },
       };
@@ -280,32 +287,36 @@
       const [w, h] = scene.size;
       const root = document.getElementById('root');
       const stage = document.createElement('div');
-      stage.className = scene.tile ? 'stage tile' : 'stage';
-      stage.style.setProperty('--w', w + 'px');
-      stage.style.setProperty('--h', h + 'px');
+      stage.className = 'stage';
+      const vars = { w: w + 'px', h: h + 'px', bg: scene.bg, ink: scene.ink };
+      if (scene.copy) vars.copy = scene.copy + 'px';
+      if (scene.titleSize) vars.title = scene.titleSize + 'px';
+      for (const [key, value] of Object.entries(vars)) stage.style.setProperty('--' + key, value);
       root.append(stage);
 
-      const brand = `<div class="brand"><img src="/icon/128.png" alt="" />Pickit</div>`;
+      const strip = `<div class="strip">${['#6C4DFF', '#F0389B', '#FF5533', '#FFC21A', '#22C77A', '#19A7FF'].map((x) => `<span style="background:${x}"></span>`).join('')}</div>`;
+      await document.fonts.load('600 20px Onest');
       if (scene.tile) {
-        stage.innerHTML = `${brand}<p>Colour picker &amp; font detector</p>
-          <div class="swatches">${seed.colors.slice(0, 8).map((x) => `<span style="background:${x.hex}"></span>`).join('')}</div>`;
+        stage.innerHTML = `<div class="tile-brand"><img src="/icon/128.png" alt="" /><div><b>Pickit</b><p>Colour picker<br />&amp; font detector</p></div></div>${strip}`;
+        await Promise.all([...stage.querySelectorAll('img')].map((img) => img.decode()));
         document.body.dataset.ready = '1';
       } else {
-        stage.innerHTML = `<div class="copy">${brand}<h1>${scene.title}</h1><p>${scene.text}</p>
-          <ul>${scene.points.map((p) => `<li>${p}</li>`).join('')}</ul></div><div class="shots"></div>`;
+        const chip = scene.strip ? '' : `<div class="chip"><b>${scene.colourName}</b>${scene.bg}</div>`;
+        stage.innerHTML = `<div class="copy"><div class="brand"><img src="/icon/128.png" alt="" />Pickit</div><h1>${scene.title}</h1><p>${scene.text}</p>${chip}</div>
+          <div class="shots"></div>${scene.strip ? strip : ''}`;
         const shots = stage.querySelector('.shots');
         const ready = scene.frames.map((f) => {
           const frame = document.createElement('div');
-          frame.className = f.kind === 'browser' ? 'frame browser' : 'frame';
-          Object.assign(frame.style, { left: f.x + 'px', top: f.y + 'px', width: f.w + 'px', height: f.h + 'px' });
-          if (f.kind === 'browser') frame.innerHTML = '<div class="window-bar"><span></span><span></span><span></span><div class="url"></div></div>';
+          frame.className = f.url ? 'frame browser' : 'frame';
+          Object.assign(frame.style, { left: f.x + 'px', top: f.y + 'px', width: f.w + 'px', height: f.h + 'px', transform: `scale(${f.scale ?? 1})` });
+          if (f.url) frame.innerHTML = '<div class="window-bar"><span></span><span></span><span></span><div class="url">lumen.example</div></div>';
           const iframe = document.createElement('iframe');
           iframe.src = f.src;
           frame.append(iframe);
           shots.append(frame);
           return new Promise((resolve) => (iframe.onload = () => resolve(drive(iframe, f.run))));
         });
-        Promise.all(ready).then(() => setTimeout(() => (document.body.dataset.ready = '1'), 600));
+        void Promise.all(ready).then(() => setTimeout(() => (document.body.dataset.ready = '1'), 600));
       }
 
       const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -319,8 +330,9 @@
           await wait(1200);
           const root = win.document.querySelector('pickit-overlay').shadowRoot;
           const catcher = root.querySelector('.pk-catch');
+          // On the edge of two colours, so the magnifier has something to show.
           const band = win.document.querySelectorAll('[data-band]')[0].getBoundingClientRect();
-          catcher.dispatchEvent(new win.PointerEvent('pointermove', { clientX: band.left + 70, clientY: band.top + 24, bubbles: true }));
+          catcher.dispatchEvent(new win.PointerEvent('pointermove', { clientX: band.right - 2.5, clientY: band.top + 90, bubbles: true }));
         } else if (run === 'font') {
           await win.__pkSend({ t: 'pk:start', mode: 'font' });
           await wait(200);
@@ -330,12 +342,15 @@
           heading.dispatchEvent(new win.MouseEvent('mousemove', opts));
           await wait(200);
           heading.dispatchEvent(new win.MouseEvent('click', opts));
-        } else if (run === 'contrast') {
+        } else if (run?.startsWith('contrast')) {
           tab(win, 'Contrast');
           await wait(300);
           const input = win.document.querySelector('#contrast-text');
           Object.getOwnPropertyDescriptor(win.HTMLInputElement.prototype, 'value').set.call(input, '#8F8FF0');
           input.dispatchEvent(new win.Event('input', { bubbles: true }));
+          await wait(300);
+          // The first suggested fix, applied as a user would.
+          if (run === 'contrast-fixed') win.document.querySelector('.fix')?.click();
         } else if (run === 'palettes') {
           tab(win, 'Palettes');
         } else if (run === 'page') {

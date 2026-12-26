@@ -35,19 +35,12 @@ export function swatch(color: string): HTMLSpanElement {
   return el;
 }
 
-/** Floating shortcut dock: a brand mark plus one separated group per hint. */
+/** Floating shortcut bar at the bottom of the page. */
 export function hintBar(items: [key: string, label: string][]): HTMLDivElement {
-  const groups: Node[] = [];
-  items.forEach(([key, label], index) => {
-    if (index > 0) groups.push(h('span', { class: 'pk-dock-divider', 'aria-hidden': 'true' }));
-    groups.push(h('span', { class: 'pk-hint-group' }, h('kbd', null, key), label));
-  });
   return h(
     'div',
-    { class: 'pk-hint pk-dock', role: 'toolbar', 'aria-label': t('overlay_hint_bar_label') },
-    h('span', { class: 'pk-brand', 'aria-hidden': 'true' }, 'P'),
-    h('span', { class: 'pk-dock-divider', 'aria-hidden': 'true' }),
-    ...groups,
+    { class: 'pk-hint', role: 'toolbar', 'aria-label': t('overlay_hint_bar_label') },
+    ...items.map(([key, label]) => h('span', { class: 'pk-hint-group' }, h('kbd', null, key), label)),
   );
 }
 

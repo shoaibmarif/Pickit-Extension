@@ -1,6 +1,6 @@
 # Privacy policy
 
-_Last updated: 27 November 2026_
+_Last updated: 26 December 2026_
 
 Pickit is a Chrome extension for picking colours and detecting fonts. This policy explains
 what it does with your data. In short: **nothing leaves your browser.**
@@ -26,14 +26,17 @@ When you use Pickit it saves, in your browser's extension storage:
 
 - It does not collect, sell or share any data.
 - It has no account, analytics, tracking or advertising SDK, and it makes no network requests.
-- It does not read pages you visit unless you start the colour picker, font inspector or
-  page scan on that page.
+- It does not read pages you visit until you use Pickit there: when you open the popup or side
+  panel, it reads the current page's colours and fonts to show you the main ones, and it reads the
+  page when you start the colour picker, font inspector or page scan. What it finds by itself is
+  only displayed, not saved.
 
 ## Links
 
-Pickit's own pages contain links to its sponsor (ToolEnhancer) and to the developer's
-GitHub, LinkedIn and portfolio. They open only when you click them. The sponsor link carries
-`utm_source=pickit` so the sponsor can count visits from Pickit; it contains nothing about you.
+Pickit's own pages contain links to its sponsors (ToolEnhancer and CalcDigit) and to the
+developer's GitHub, LinkedIn and portfolio. They open only when you click them. The sponsor links
+carry `utm_source=pickit` so the sponsors can count visits from Pickit; they contain nothing about
+you.
 
 ## Your control
 
@@ -43,4 +46,4 @@ GitHub, LinkedIn and portfolio. They open only when you click them. The sponsor 
 
 ## Contact
 
-Questions: open an issue at https://github.com/Toolvanta/Pickit/issues
+Questions: open an issue at https://github.com/shoaibmarif/Pickit-Extension/issues

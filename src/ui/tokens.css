@@ -1,65 +1,51 @@
 /* Pickit design tokens. One source for the popup, side panel, settings, welcome page
    and the in-page overlay (where they attach to the shadow host via :host).
 
-   A colour tool should not compete with the colours it shows, so the interface is a
-   quiet neutral graphite: near-white or near-black surfaces, ink-coloured primary
-   actions and hairline borders. The only colour in the chrome is --pk-sample, the
-   colour being inspected (lightened or darkened just enough to stay legible), which
-   pages set at runtime. Selection rings, the active tab and the hero glow use it, so
-   the workspace quietly takes on whatever you picked. */
+   The model is a paint chart. Colours are judged against true neutral greys, so every
+   surface here has equal red, green and blue. The picked colour is shown flat and edge to
+   edge; everything else is type, space and hairlines. Shadows are only for things that
+   float over a page. */
 
 :root,
 :host {
   color-scheme: light;
 
   /* Surfaces & ink */
-  --pk-bg: #f7f7f8;
-  --pk-surface: #f0f0f2;
-  --pk-surface-2: #e6e6ea;
+  --pk-bg: #ffffff;
+  --pk-surface: #f3f3f3;
+  --pk-surface-2: #e8e8e8;
   --pk-surface-raised: #ffffff;
-  --pk-border: #e3e3e8;
-  --pk-border-strong: #cdcdd5;
-  --pk-text: #17171c;
-  --pk-text-2: #52525c;
-  --pk-text-3: #6b6b76;
+  --pk-border: #e2e2e2;
+  --pk-border-strong: #c4c4c4;
+  --pk-text: #141414;
+  --pk-text-2: #4d4d4d;
+  --pk-text-3: #6b6b6b;
 
   /* Primary actions are ink, not a hue. */
-  --pk-accent: #17171c;
-  --pk-accent-hover: #2e2e36;
-  --pk-accent-soft: #ececf0;
-  --pk-accent-tint: color-mix(in srgb, var(--pk-text) 3%, var(--pk-surface-raised));
-  --pk-accent-line: color-mix(in srgb, var(--pk-text) 22%, var(--pk-border));
+  --pk-accent: #141414;
+  --pk-accent-hover: #383838;
   --pk-on-accent: #ffffff;
 
-  /* The inspected colour. Defaults to a calm indigo until something is picked. */
-  --pk-sample: #5b5bd6;
+  /* The inspected colour, lightened or darkened just enough to stay legible. Pages set it
+     at runtime; it is plain ink until something is picked. */
+  --pk-sample: #141414;
   --pk-sample-ink: #ffffff;
-  --pk-sample-soft: color-mix(in srgb, var(--pk-sample) 12%, transparent);
-  --pk-sample-line: color-mix(in srgb, var(--pk-sample) 55%, transparent);
+  --pk-sample-soft: color-mix(in srgb, var(--pk-sample) 14%, transparent);
   --pk-focus: var(--pk-sample);
 
   /* Status */
   --pk-success: #16794c;
-  --pk-success-soft: #e3f6ec;
   --pk-danger: #c2343f;
-  --pk-danger-soft: #fdecee;
-  --pk-warning: #9a5b00;
-  --pk-warning-soft: #fff3dc;
+  --pk-danger-soft: #fbeaec;
+  --pk-warning: #8a5200;
 
-  /* Elevation: soft and close, never a broad glow. */
-  --pk-shadow-1: 0 1px 0 rgb(23 23 28 / 0.04);
-  --pk-shadow-2: 0 1px 2px rgb(23 23 28 / 0.06), 0 1px 1px rgb(23 23 28 / 0.04);
-  --pk-shadow-3: 0 8px 24px -8px rgb(23 23 28 / 0.18), 0 2px 6px rgb(23 23 28 / 0.06);
-  --pk-shadow: var(--pk-shadow-2);
-  --pk-inset-hi: inset 0 1px 0 rgb(255 255 255 / 0.5);
+  /* Elevation, for floating layers only: menus, toasts and the in-page overlay. */
+  --pk-shadow: 0 12px 32px -8px rgb(0 0 0 / 0.28), 0 2px 6px rgb(0 0 0 / 0.1);
 
-  /* Shape */
-  --pk-radius-xs: 4px;
-  --pk-radius-s: 6px;
-  --pk-radius-m: 10px;
-  --pk-radius-l: 12px;
-  --pk-radius-xl: 16px;
-  --pk-radius-pill: 999px;
+  /* Shape: controls are slightly eased, colour fields are square. */
+  --pk-radius-s: 3px;
+  --pk-radius-m: 6px;
+  --pk-radius-l: 10px;
 
   /* Rhythm */
   --pk-space-1: 4px;
@@ -68,35 +54,27 @@
   --pk-space-4: 16px;
   --pk-space-5: 24px;
   --pk-space-6: 32px;
-  --pk-space-7: 48px;
+  --pk-space-7: 56px;
 
-  /* Type. The platform UI face (SF Pro, Segoe UI Variable, Roboto) is crisp at small
-     sizes and costs nothing to ship; a named web font would need bundling. */
-  --pk-font: ui-sans-serif, system-ui, -apple-system, 'Segoe UI Variable Text', 'Segoe UI', Roboto,
-    'Helvetica Neue', Arial, sans-serif;
-  --pk-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas,
-    monospace;
-  --pk-text-xs: 11px;
-  --pk-text-s: 12px;
-  --pk-text-m: 13px;
-  --pk-text-l: 15px;
-  --pk-text-xl: 18px;
-  --pk-text-2xl: 24px;
-  --pk-text-display: 30px;
-  --pk-text-hero: 40px;
-  --pk-track-tight: -0.025em;
-  --pk-track-label: 0.04em;
+  /* Type. Onest is bundled by base.css for Pickit's own pages and covers Latin and
+     Cyrillic; other scripts, and the in-page overlay, use the platform face. */
+  --pk-font: 'Onest Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI Variable Text', 'Segoe UI',
+    Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --pk-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
+  --pk-text-xs: 12px;
+  --pk-text-s: 13px;
+  --pk-text-m: 14px;
+  --pk-text-l: 16px;
+  --pk-text-xl: 20px;
+  --pk-text-2xl: 28px;
 
   /* Motion */
   --pk-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --pk-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --pk-ease-spring: cubic-bezier(0.2, 0.9, 0.3, 1);
-  --pk-dur-1: 140ms;
-  --pk-dur-2: 220ms;
-  --pk-dur-3: 380ms;
-  --pk-fast: var(--pk-dur-1);
+  --pk-dur-1: 120ms;
+  --pk-dur-2: 200ms;
 
-  --pk-hairline: inset 0 0 0 1px rgb(23 23 28 / 0.08);
+  /* Keeps white and near-white swatches visible on a white ground. */
+  --pk-hairline: inset 0 0 0 1px rgb(0 0 0 / 0.1);
 }
 
 /* Dark palette is declared twice so system theme and explicit dark behave identically. */
@@ -104,66 +82,52 @@
   :root:not([data-theme='light']),
   :host(:not([data-theme='light'])) {
     color-scheme: dark;
-    --pk-bg: #0d0d10;
-    --pk-surface: #16161a;
-    --pk-surface-2: #1f1f25;
-    --pk-surface-raised: #1a1a1f;
-    --pk-border: #2a2a31;
-    --pk-border-strong: #3b3b45;
-    --pk-text: #f3f3f5;
-    --pk-text-2: #b6b6c0;
-    --pk-text-3: #9a9aa6;
-    --pk-accent: #f3f3f5;
-    --pk-accent-hover: #d9d9df;
-    --pk-accent-soft: #24242b;
-    --pk-on-accent: #0d0d10;
-    --pk-sample: #8f8ff0;
-    --pk-sample-ink: #0d0d10;
+    --pk-bg: #1b1b1b;
+    --pk-surface: #262626;
+    --pk-surface-2: #313131;
+    --pk-surface-raised: #222222;
+    --pk-border: #363636;
+    --pk-border-strong: #545454;
+    --pk-text: #f2f2f2;
+    --pk-text-2: #bdbdbd;
+    --pk-text-3: #9c9c9c;
+    --pk-accent: #f2f2f2;
+    --pk-accent-hover: #d6d6d6;
+    --pk-on-accent: #141414;
+    --pk-sample: #f2f2f2;
+    --pk-sample-ink: #141414;
     --pk-success: #4fd18f;
-    --pk-success-soft: #12301f;
     --pk-danger: #ff818b;
-    --pk-danger-soft: #3b1a20;
+    --pk-danger-soft: #3b2023;
     --pk-warning: #f0bf73;
-    --pk-warning-soft: #3a2b17;
-    --pk-shadow-1: 0 1px 0 rgb(0 0 0 / 0.5);
-    --pk-shadow-2: 0 1px 2px rgb(0 0 0 / 0.5);
-    --pk-shadow-3: 0 10px 30px -8px rgb(0 0 0 / 0.7), 0 2px 6px rgb(0 0 0 / 0.5);
-    --pk-shadow: var(--pk-shadow-2);
-    --pk-inset-hi: inset 0 1px 0 rgb(255 255 255 / 0.04);
-    --pk-hairline: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+    --pk-shadow: 0 12px 32px -8px rgb(0 0 0 / 0.7), 0 2px 6px rgb(0 0 0 / 0.4);
+    --pk-hairline: inset 0 0 0 1px rgb(255 255 255 / 0.12);
   }
 }
 
 :root[data-theme='dark'],
 :host([data-theme='dark']) {
   color-scheme: dark;
-  --pk-bg: #0d0d10;
-  --pk-surface: #16161a;
-  --pk-surface-2: #1f1f25;
-  --pk-surface-raised: #1a1a1f;
-  --pk-border: #2a2a31;
-  --pk-border-strong: #3b3b45;
-  --pk-text: #f3f3f5;
-  --pk-text-2: #b6b6c0;
-  --pk-text-3: #9a9aa6;
-  --pk-accent: #f3f3f5;
-  --pk-accent-hover: #d9d9df;
-  --pk-accent-soft: #24242b;
-  --pk-on-accent: #0d0d10;
-  --pk-sample: #8f8ff0;
-  --pk-sample-ink: #0d0d10;
+  --pk-bg: #1b1b1b;
+  --pk-surface: #262626;
+  --pk-surface-2: #313131;
+  --pk-surface-raised: #222222;
+  --pk-border: #363636;
+  --pk-border-strong: #545454;
+  --pk-text: #f2f2f2;
+  --pk-text-2: #bdbdbd;
+  --pk-text-3: #9c9c9c;
+  --pk-accent: #f2f2f2;
+  --pk-accent-hover: #d6d6d6;
+  --pk-on-accent: #141414;
+  --pk-sample: #f2f2f2;
+  --pk-sample-ink: #141414;
   --pk-success: #4fd18f;
-  --pk-success-soft: #12301f;
   --pk-danger: #ff818b;
-  --pk-danger-soft: #3b1a20;
+  --pk-danger-soft: #3b2023;
   --pk-warning: #f0bf73;
-  --pk-warning-soft: #3a2b17;
-  --pk-shadow-1: 0 1px 0 rgb(0 0 0 / 0.5);
-  --pk-shadow-2: 0 1px 2px rgb(0 0 0 / 0.5);
-  --pk-shadow-3: 0 10px 30px -8px rgb(0 0 0 / 0.7), 0 2px 6px rgb(0 0 0 / 0.5);
-  --pk-shadow: var(--pk-shadow-2);
-  --pk-inset-hi: inset 0 1px 0 rgb(255 255 255 / 0.04);
-  --pk-hairline: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  --pk-shadow: 0 12px 32px -8px rgb(0 0 0 / 0.7), 0 2px 6px rgb(0 0 0 / 0.4);
+  --pk-hairline: inset 0 0 0 1px rgb(255 255 255 / 0.12);
 }
 
 :root[data-theme='light'],
@@ -173,7 +137,6 @@
 
 ::selection {
   background: var(--pk-sample-soft);
-  color: var(--pk-text);
 }
 
 @media (prefers-contrast: more) {
@@ -190,6 +153,5 @@
   :host {
     --pk-dur-1: 0ms;
     --pk-dur-2: 0ms;
-    --pk-dur-3: 0ms;
   }
 }

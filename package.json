@@ -7,11 +7,11 @@
   "author": "Shoaib Arif (https://shoaibarif.vercel.app/)",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Toolvanta/Pickit.git"
+    "url": "https://github.com/shoaibmarif/Pickit-Extension.git"
   },
-  "homepage": "https://github.com/Toolvanta/Pickit#readme",
+  "homepage": "https://github.com/shoaibmarif/Pickit-Extension#readme",
   "bugs": {
-    "url": "https://github.com/Toolvanta/Pickit/issues"
+    "url": "https://github.com/shoaibmarif/Pickit-Extension/issues"
   },
   "type": "module",
   "scripts": {
@@ -26,6 +26,7 @@
     "store": "wxt build && node scripts/store/capture.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/onest": "^6.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

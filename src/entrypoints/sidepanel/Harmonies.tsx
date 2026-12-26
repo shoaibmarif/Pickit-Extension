@@ -1,5 +1,5 @@
 import { type JSX } from 'react';
-import { hexToRgb, rgbToHex, rgbToHsl } from '@/core/color';
+import { hexToRgb, readableOn, rgbToHex, rgbToHsl } from '@/core/color';
 import { harmonies, type Harmony } from '@/core/harmony';
 import { t, tp } from '@/core/i18n';
 import { newId } from '@/core/storage';
@@ -90,7 +90,7 @@ export function Harmonies({ hex }: { hex: string }): JSX.Element | null {
                     key={`${color}-${index}`}
                     type="button"
                     className="harmonies-swatch"
-                    style={{ backgroundColor: color }}
+                    style={{ backgroundColor: color, color: readableOn(hexToRgb(color)!) }}
                     title={isBase ? t('harmonies_swatch_title_base', value) : t('harmonies_swatch_title', value)}
                     aria-label={
                       isBase

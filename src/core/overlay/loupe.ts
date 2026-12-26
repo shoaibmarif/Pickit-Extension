@@ -8,7 +8,8 @@ import { browser } from 'wxt/browser';
 import { formatColor, hexToRgb, nearestColorName, rgbToHex, type RGB } from '../color';
 import type { BackgroundRequest, CaptureResponse } from '../messages';
 import { addColor, type Settings } from '../storage';
-import { copyText, h, hintBar, swatch, type Shell } from './shell';
+import { saved } from './context';
+import { copyText, h, hintBar, type Shell } from './shell';
 import { findToken } from './tokens';
 import { t } from '../i18n';
 
@@ -17,8 +18,9 @@ const CELL = 12; // CSS pixels per magnified pixel.
 const SIZE = CELLS * CELL;
 const HALF = (CELLS - 1) / 2;
 const OFFSET = 24; // Gap between the cursor and the loupe.
-const ZOOM_LABEL = `${CELLS}× · 1px`; // Magnified pixels across · pixels sampled.
-const LOUPE_HEIGHT = SIZE + 44; // Canvas plus the value chip.
+const RIM = 10; // Coloured rim around the lens; matches .pk-glass padding.
+const LOUPE_WIDTH = SIZE + RIM * 2;
+const LOUPE_HEIGHT = LOUPE_WIDTH + 62; // Lens plus the value chip.
 const MIN_CAPTURE_GAP_MS = 550;
 const SETTLE_MS = 160;
 
@@ -48,13 +50,11 @@ export function startColorPicker(shell: Shell, settings: Settings, onDone: () =>
   const canScreenPick = typeof window.EyeDropper === 'function';
 
   const canvas = h('canvas');
-  const zoom = h('div', { class: 'pk-zoom' }, ZOOM_LABEL);
-  const glass = h('div', { class: 'pk-glass' }, canvas, zoom);
-  const chipSwatch = swatch('transparent');
+  const glass = h('div', { class: 'pk-glass' }, canvas);
   const chipValue = h('span', { class: 'pk-chip-value' });
   const chipName = h('span', { class: 'pk-chip-name' });
   const chipText = h('span', { class: 'pk-chip-text' }, chipValue, chipName);
-  const loupe = h('div', { class: 'pk-loupe' }, glass, h('div', { class: 'pk-chip' }, chipSwatch, chipText));
+  const loupe = h('div', { class: 'pk-loupe' }, glass, h('div', { class: 'pk-chip' }, chipText));
   const catcher = h('div', { class: 'pk-catch' });
   const hints: [string, string][] = [
     [t('overlay_key_click'), t('overlay_hint_copy_colour')],
@@ -99,9 +99,9 @@ export function startColorPicker(shell: Shell, settings: Settings, onDone: () =>
 
   function render() {
     if (!hasPointer) return;
-    const flipX = x + OFFSET + SIZE + 8 > window.innerWidth;
+    const flipX = x + OFFSET + LOUPE_WIDTH + 8 > window.innerWidth;
     const flipY = y + OFFSET + LOUPE_HEIGHT + 8 > window.innerHeight;
-    const left = flipX ? x - OFFSET - SIZE : x + OFFSET;
+    const left = flipX ? x - OFFSET - LOUPE_WIDTH : x + OFFSET;
     const top = flipY ? y - OFFSET - LOUPE_HEIGHT : y + OFFSET;
     loupe.style.transform = `translate(${Math.round(left)}px, ${Math.round(top)}px)`;
     loupe.toggleAttribute('data-on', true);
@@ -133,34 +133,10 @@ export function startColorPicker(shell: Shell, settings: Settings, onDone: () =>
     loupeCtx.lineWidth = 2;
     loupeCtx.strokeRect(c + 1, c + 1, CELL - 1, CELL - 1);
 
-    // Fine crosshair arms stop short of the sampled pixel so its colour stays readable.
-    const cx = c + CELL / 2 + 0.5;
-    const cy = c + CELL / 2 + 0.5;
-    const gap = CELL * 0.85;
-    const reach = CELL * 3.6;
-    const drawArms = () => {
-      loupeCtx.beginPath();
-      loupeCtx.moveTo(cx - reach, cy);
-      loupeCtx.lineTo(cx - gap, cy);
-      loupeCtx.moveTo(cx + gap, cy);
-      loupeCtx.lineTo(cx + reach, cy);
-      loupeCtx.moveTo(cx, cy - reach);
-      loupeCtx.lineTo(cx, cy - gap);
-      loupeCtx.moveTo(cx, cy + gap);
-      loupeCtx.lineTo(cx, cy + reach);
-      loupeCtx.stroke();
-    };
-    // White underlay, then an ink core: legible on both light and dark pixels.
-    loupeCtx.lineWidth = 2.5;
-    loupeCtx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
-    drawArms();
-    loupeCtx.lineWidth = 1;
-    loupeCtx.strokeStyle = 'rgba(0, 0, 0, 0.55)';
-    drawArms();
-
     const color = pixelAt(x, y);
     if (!color) return;
-    chipSwatch.style.background = rgbToHex(color);
+    // The rim of the glass takes the sampled colour, large enough to judge at a glance.
+    glass.style.backgroundColor = rgbToHex(color);
     chipValue.textContent = format(color);
     chipName.textContent = nearestColorName(color);
   }
@@ -232,7 +208,7 @@ export function startColorPicker(shell: Shell, settings: Settings, onDone: () =>
       const text = format(color);
       const token = element ? findToken(color, element) : null;
       const copied = await copyText(text);
-      await addColor({ hex, origin, token: token ?? undefined });
+      await saved(addColor({ hex, origin, token: token ?? undefined }));
       shell.toast({
         title: copied ? t('overlay_toast_copied', text) : t('overlay_toast_saved', text),
         sub: token ?? nearestColorName(color),

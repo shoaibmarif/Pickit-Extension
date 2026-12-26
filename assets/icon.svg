@@ -1,14 +1,14 @@
+<!-- A colour wheel that is also the letter P: the last segment runs down into the stem. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <defs>
-    <clipPath id="lens"><circle cx="54" cy="54" r="27"/></clipPath>
-  </defs>
-  <rect width="128" height="128" rx="12" fill="#0F7A55"/>
-  <g clip-path="url(#lens)">
-    <rect x="27" y="27" width="27" height="27" fill="#fb7185"/>
-    <rect x="54" y="27" width="27" height="27" fill="#fbbf24"/>
-    <rect x="27" y="54" width="27" height="27" fill="#38bdf8"/>
-    <rect x="54" y="54" width="27" height="27" fill="#34d399"/>
+  <rect width="128" height="128" rx="28" fill="#141414"/>
+  <g>
+    <path d="M66 54L23 54A43 43 0 0 1 45.15 16.39z" fill="#6C4DFF"/>
+    <path d="M66 54L44.5 16.76A43 43 0 0 1 88.15 17.14z" fill="#F0389B"/>
+    <path d="M66 54L87.5 16.76A43 43 0 0 1 108.99 54.75z" fill="#FF5533"/>
+    <path d="M66 54L109 54A43 43 0 0 1 86.85 91.61z" fill="#FFC21A"/>
+    <path d="M66 54L87.5 91.24A43 43 0 0 1 43.85 90.86z" fill="#22C77A"/>
+    <path d="M66 54L44.5 91.24A43 43 0 0 1 23 54z" fill="#19A7FF"/>
   </g>
-  <circle cx="54" cy="54" r="31" fill="none" stroke="#fff" stroke-width="9"/>
-  <path d="M79 79l23 23" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+  <path d="M23 54h25v50a12.5 12.5 0 0 1-25 0z" fill="#19A7FF"/>
+  <circle cx="66" cy="54" r="18" fill="#fff"/>
 </svg>

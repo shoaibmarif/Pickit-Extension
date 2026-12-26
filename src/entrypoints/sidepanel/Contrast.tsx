@@ -58,7 +58,7 @@ function ColorField(props: { role: 'fg' | 'bg'; value: string; recent: string[];
         />
         <input
           id={id}
-          className="input mono"
+          className="input value"
           value={draft}
           spellCheck={false}
           aria-invalid={!valid}
@@ -93,7 +93,7 @@ function ColorField(props: { role: 'fg' | 'bg'; value: string; recent: string[];
 function Check({ label, target, pass }: { label: string; target: string; pass: boolean }) {
   return (
     <div className={pass ? 'check is-pass' : 'check is-fail'}>
-      <Icon name={pass ? 'check' : 'x'} size={13} />
+      <Icon name={pass ? 'check' : 'x'} size={15} />
       <span className="check-label">{label}</span>
       <span className="check-target">{target}</span>
     </div>
@@ -127,35 +127,35 @@ export function Contrast({ pair, onChange }: { pair: ContrastPair; onChange: (pa
   const visionNote = visionInfo?.note;
 
   return (
-    <div className="stack contrast-tab">
-      <section className="contrast-card">
-        <div className="contrast-canvas" style={{ background: shown(bg, pair.bg), color: shown(fg, pair.fg) }}>
-          <div className="row between">
-            <span className={levels.aaNormal ? 'grade is-pass' : 'grade is-fail'}>{grade}</span>
-            {vision !== 'normal' && <span className="vision-note">{t('contrast_simulating', visionInfo?.label ?? vision)}</span>}
+    <div className="stack">
+      <section className="contrast-canvas" style={{ background: shown(bg, pair.bg), color: shown(fg, pair.fg) }}>
+        {vision !== 'normal' && <span className="vision-note">{t('contrast_simulating', visionInfo?.label ?? vision)}</span>}
+        <div className="contrast-ag">Aa</div>
+        <div className="preview-large">{t('contrast_preview_large')}</div>
+        <div className="contrast-copy">{t('contrast_preview_body')}</div>
+      </section>
+
+      <section className="pair-fields" aria-label={t('contrast_pair_aria')}>
+        <ColorField role="fg" value={pair.fg} recent={recent} onChange={(fgHex) => onChange({ ...pair, fg: fgHex })} />
+        <IconButton icon="swap" label={t('contrast_swap')} onClick={() => onChange({ fg: pair.bg, bg: pair.fg })} />
+        <ColorField role="bg" value={pair.bg} recent={recent} onChange={(bgHex) => onChange({ ...pair, bg: bgHex })} />
+      </section>
+
+      <section className="section readouts">
+        <div>
+          <div className="readout-label">WCAG 2</div>
+          <div className="ratio">
+            {truncate2(ratio)}
+            <span className="ratio-unit">:1</span>
           </div>
-          <div className="contrast-ag">Aa</div>
-          <div className="preview-large">{t('contrast_preview_large')}</div>
-          <div className="contrast-copy">{t('contrast_preview_body')}</div>
+          <div className={levels.aaNormal ? 'grade is-pass' : 'grade is-fail'}>{grade}</div>
         </div>
-        <div className="contrast-readout">
-          <div className="readout">
-            <span className="readout-label">WCAG 2</span>
-            <span className="ratio">
-              {truncate2(ratio)}
-              <span className="ratio-unit">:1</span>
-            </span>
+        <div>
+          <div className="readout-label" title={t('contrast_apca_title')}>
+            APCA Lc
           </div>
-          <div className="readout">
-            <span className="readout-label" title={t('contrast_apca_title')}>
-              APCA Lc
-            </span>
-            <span className="ratio">{Math.round(lc)}</span>
-          </div>
-          <IconButton icon="swap" label={t('contrast_swap')} onClick={() => onChange({ fg: pair.bg, bg: pair.fg })} />
-        </div>
-        <div className="apca-use">
-          <Icon name="info" size={13} /> {t('contrast_apca_use', apcaUse(lc))}
+          <div className="ratio">{Math.round(lc)}</div>
+          <div className="muted small">{apcaUse(lc)}</div>
         </div>
       </section>
 
@@ -169,7 +169,7 @@ export function Contrast({ pair, onChange }: { pair: ContrastPair; onChange: (pa
       {(fixText || fixBg) && (
         <section className="fixes" aria-label={t('contrast_fixes_aria')}>
           <div className="fixes-title">
-            <Icon name="wand" size={14} /> {t('contrast_fixes_title', targetName, target)}
+            {t('contrast_fixes_title', targetName, target)}
           </div>
           <div className="fixes-row">
             {fixText && (
@@ -177,7 +177,7 @@ export function Contrast({ pair, onChange }: { pair: ContrastPair; onChange: (pa
                 <span className="fix-swatch" style={{ background: rgbToHex(fixText) }} />
                 <span className="fix-copy">
                   <span className="fix-label">{t('contrast_fix_text')}</span>
-                  <span className="mono">{rgbToHex(fixText)}</span>
+                  <span className="value">{rgbToHex(fixText)}</span>
                 </span>
               </button>
             )}
@@ -186,7 +186,7 @@ export function Contrast({ pair, onChange }: { pair: ContrastPair; onChange: (pa
                 <span className="fix-swatch" style={{ background: rgbToHex(fixBg) }} />
                 <span className="fix-copy">
                   <span className="fix-label">{t('contrast_fix_background')}</span>
-                  <span className="mono">{rgbToHex(fixBg)}</span>
+                  <span className="value">{rgbToHex(fixBg)}</span>
                 </span>
               </button>
             )}
@@ -199,18 +199,13 @@ export function Contrast({ pair, onChange }: { pair: ContrastPair; onChange: (pa
           <h3>{t('contrast_vision_title')}</h3>
           <span className="faint small">{visionNote ?? t('contrast_vision_typical_note')}</span>
         </div>
-        <div className="vision-picker" role="group" aria-label={t('contrast_vision_picker_aria')}>
+        <div className="segmented" role="group" aria-label={t('contrast_vision_picker_aria')}>
           {(['normal', ...VISION_TYPES.map((v) => v.value)] as Vision[]).map((value) => (
             <button key={value} type="button" aria-pressed={vision === value} onClick={() => setVision(value)}>
               {visionShortLabel(value)}
             </button>
           ))}
         </div>
-      </section>
-
-      <section className="section pair-fields" aria-label={t('contrast_pair_aria')}>
-        <ColorField role="fg" value={pair.fg} recent={recent} onChange={(fgHex) => onChange({ ...pair, fg: fgHex })} />
-        <ColorField role="bg" value={pair.bg} recent={recent} onChange={(bgHex) => onChange({ ...pair, bg: bgHex })} />
       </section>
     </div>
   );

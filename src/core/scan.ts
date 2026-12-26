@@ -2,7 +2,7 @@
 // the types are shared with the side panel that renders the result.
 
 import { parseColor, rgbToHex } from './color';
-import { detectRenderedFamily, fontSource, resetFontCaches } from './fonts';
+import { detectRenderedFamily, fontSource, inspectElement, resetFontCaches, type FontInfo } from './fonts';
 import type { FontSourceKind } from './storage';
 
 export interface ScanColor {
@@ -30,6 +30,8 @@ export interface ScanResult {
   host: string;
   colors: ScanColor[];
   fonts: ScanFont[];
+  /** The most used font, in the size and weight it is most used in. Absent without text. */
+  mainFont?: FontInfo;
   /** True when the page had more elements than the scan limit. */
   truncated: boolean;
 }
@@ -58,7 +60,9 @@ export function gradientColors(backgroundImage: string): string[] {
 export function scanPage(ignore: Element): ScanResult {
   resetFontCaches();
   const colors = new Map<string, ScanColor>();
-  const fonts = new Map<string, ScanFont & { sizeSet: Set<number>; weightSet: Set<number> }>();
+  /** How often a font is used in one size and weight, with the first element that does. */
+  type Setting = { count: number; element: Element };
+  const fonts = new Map<string, ScanFont & { sizeSet: Set<number>; weightSet: Set<number>; settings: Map<string, Setting> }>();
 
   const addColor = (value: string, role: 'text' | 'background' | 'border') => {
     const parsed = parseColor(value);
@@ -132,12 +136,17 @@ export function scanPage(ignore: Element): ScanResult {
         weights: [],
         sizeSet: new Set(),
         weightSet: new Set(),
+        settings: new Map(),
       };
       fonts.set(detection.family, font);
     }
     font.count += 1;
     font.sizeSet.add(Math.round(parseFloat(cs.fontSize) * 10) / 10);
     font.weightSet.add(parseInt(cs.fontWeight, 10) || 400);
+    const key = `${cs.fontSize} ${cs.fontWeight}`;
+    const setting = font.settings.get(key) ?? { count: 0, element: node };
+    setting.count += 1;
+    font.settings.set(key, setting);
   };
 
   /** Walks the elements under `root` in document order (a TreeWalker skips shadow roots). */
@@ -153,18 +162,21 @@ export function scanPage(ignore: Element): ScanResult {
 
   walk(document.documentElement);
 
+  const byCount = (a: { count: number }, b: { count: number }) => b.count - a.count;
+  const ranked = [...fonts.values()].sort(byCount);
+  const mainSetting = ranked[0] && [...ranked[0].settings.values()].sort(byCount)[0];
+
   const total = (c: ScanColor) => c.text + c.background + c.border;
   return {
     title: document.title,
     host: location.hostname,
     colors: [...colors.values()].sort((a, b) => total(b) - total(a)).slice(0, MAX_COLORS),
-    fonts: [...fonts.values()]
-      .sort((a, b) => b.count - a.count)
-      .map(({ sizeSet, weightSet, ...font }) => ({
-        ...font,
-        sizes: [...sizeSet].sort((a, b) => a - b),
-        weights: [...weightSet].sort((a, b) => a - b),
-      })),
+    fonts: ranked.map(({ sizeSet, weightSet, settings: _settings, ...font }) => ({
+      ...font,
+      sizes: [...sizeSet].sort((a, b) => a - b),
+      weights: [...weightSet].sort((a, b) => a - b),
+    })),
+    mainFont: mainSetting && inspectElement(mainSetting.element),
     truncated,
   };
 }

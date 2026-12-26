@@ -9,7 +9,7 @@ import { hasAllSites, requestAllSites, watchAllSites } from '@/core/permissions'
 import type { ScanColor, ScanResult } from '@/core/scan';
 import { newId, type Settings } from '@/core/storage';
 import { downloadCanvas, renderStyleGuide } from '@/core/style-guide';
-import { ColorBar, copy, Empty, inDefaultFormat, Segmented, Skeleton, toast } from '@/ui/components';
+import { ColorBar, copy, Empty, IconButton, inDefaultFormat, Segmented, Skeleton, toast } from '@/ui/components';
 import { useStored } from '@/ui/hooks';
 import { Icon } from '@/ui/icons';
 
@@ -82,27 +82,10 @@ export function Page({ settings }: { settings: Settings }) {
   if (status.kind === 'loading') {
     return (
       <div className="stack" aria-busy="true">
-        <div className="section-head">
-          <div>
-            <div className="eyebrow">{t('page_loading_eyebrow')}</div>
-            <h3>{t('page_loading_heading')}</h3>
-          </div>
-          <span className="badge badge-live">{t('page_loading_badge')}</span>
-        </div>
-        <div className="row" style={{ gap: 4 }} aria-hidden="true">
-          {[4, 3, 6, 2, 5, 3, 4].map((weight, index) => (
-            <div key={index} style={{ flexGrow: weight }}>
-              <Skeleton height={44} radius={index === 0 || index === 6 ? 8 : 0} />
-            </div>
-          ))}
-        </div>
-        <div className="stack" style={{ gap: 8, marginTop: 4 }} aria-hidden="true">
-          <Skeleton height={11} width="42%" />
-          <Skeleton height={11} width="68%" />
-          <Skeleton height={11} width="55%" />
-          <Skeleton height={64} width="100%" radius={12} />
-          <Skeleton height={64} width="100%" radius={12} />
-        </div>
+        <h2>{t('page_loading_heading')}</h2>
+        <Skeleton height={56} />
+        <Skeleton height={36} />
+        <Skeleton height={260} />
       </div>
     );
   }
@@ -110,7 +93,7 @@ export function Page({ settings }: { settings: Settings }) {
   if (status.kind === 'failed') {
     if (status.reason === 'restricted') {
       return (
-        <Empty icon="alert" title={t('page_restricted_title')}>
+        <Empty title={t('page_restricted_title')}>
           {t('page_restricted_body')}
         </Empty>
       );
@@ -118,10 +101,9 @@ export function Page({ settings }: { settings: Settings }) {
     if (allSites) {
       return (
         <Empty
-          icon="scan"
           title={t('page_unreadable_title')}
           action={
-            <button type="button" className="btn btn-primary" onClick={() => void scan()} style={{ marginTop: 8 }}>
+            <button type="button" className="btn btn-primary" onClick={() => void scan()}>
               {t('page_scan_again')}
             </button>
           }
@@ -132,10 +114,9 @@ export function Page({ settings }: { settings: Settings }) {
     }
     return (
       <Empty
-        icon="scan"
         title={t('page_not_invoked_title')}
         action={
-          <div className="row" style={{ marginTop: 8, justifyContent: 'center' }}>
+          <div className="row wrap">
             <button
               type="button"
               className="btn btn-primary"
@@ -174,28 +155,21 @@ export function Page({ settings }: { settings: Settings }) {
 
   return (
     <div className="stack">
-      <div className="section-head">
+      <div className="row">
         <div className="grow">
-          <div className="eyebrow">{t('page_current_eyebrow')}</div>
-          <h2 className="page-host truncate">{result.host || t('page_this_page')}</h2>
-          <div className="muted small truncate page-title">{result.title}</div>
+          <h2 className="truncate">{result.host || t('page_this_page')}</h2>
+          <div className="faint small truncate">{result.title}</div>
         </div>
-        <button type="button" className="btn btn-small" onClick={() => void scan()}>
-          <Icon name="scan" /> {t('page_rescan')}
-        </button>
+        <IconButton icon="refresh" label={t('page_rescan')} onClick={() => void scan()} />
       </div>
 
       {ribbonColors.length > 0 && (
-        <section className="stack" style={{ gap: 8 }}>
-          <div className="mini-head">
-            <h3>{t('page_fingerprint_heading')}</h3>
-            <span className="faint small">{t('page_fingerprint_hint')}</span>
-          </div>
+        <div className="bleed">
           <ColorBar
             colors={ribbonColors}
             onSelect={(hex) => void copy(inDefaultFormat(hex, settings), t('page_copied_colour'))}
           />
-        </section>
+        </div>
       )}
 
       {isEnabled('style-guide') && (
@@ -205,22 +179,19 @@ export function Page({ settings }: { settings: Settings }) {
           </button>
           <button
             type="button"
-            className="btn grow"
+            className="btn"
             onClick={() => void copy(exportColors(result.host, topHexes, 'css'), t('page_copied_css_variables'))}
           >
-            <Icon name="copy" /> {t('page_copy_tokens')}
+            {t('page_copy_tokens')}
           </button>
         </div>
       )}
 
-      <section className="stack">
-        <div className="section-head">
-          <div>
-            <div className="eyebrow">{t('page_palette_eyebrow')}</div>
-            <h3>{tp('page_colours_heading', colors.length)}</h3>
-          </div>
+      <section className="section">
+        <div className="section-title-row">
+          <h3>{tp('page_colours_heading', colors.length)}</h3>
           <button type="button" className="btn btn-small btn-ghost" onClick={saveAsPalette} disabled={!topHexes.length}>
-            <Icon name="bookmark" size={13} /> {t('page_save_as_palette')}
+            {t('page_save_as_palette')}
           </button>
         </div>
         <Segmented<Role>
@@ -244,10 +215,10 @@ export function Page({ settings }: { settings: Settings }) {
                 <button type="button" className="list-row" onClick={() => void copy(value)} aria-label={t('page_copy_value', value)}>
                   <span className="list-swatch" style={{ background: color.hex }} />
                   <span className="grow">
-                    <span className="mono">{value}</span>
-                    <span className="muted small block">{rgb ? nearestColorName(rgb) : ''}</span>
+                    <span className="value list-value">{value}</span>
+                    <span className="faint small block">{rgb ? nearestColorName(rgb) : ''}</span>
                   </span>
-                  <span className="muted small">{tp('page_uses_count', usage(color, role))}</span>
+                  <span className="faint small value">{tp('page_uses_count', usage(color, role))}</span>
                 </button>
               </li>
             );
@@ -255,46 +226,35 @@ export function Page({ settings }: { settings: Settings }) {
         </ul>
       </section>
 
-      <section className="stack">
-        <div className="section-head">
-          <div>
-            <div className="eyebrow">{t('page_type_eyebrow')}</div>
-            <h3>{tp('page_typography_heading', result.fonts.length)}</h3>
-          </div>
-        </div>
+      <section className="section">
+        <h3>{tp('page_typography_heading', result.fonts.length)}</h3>
         {result.fonts.map((font) => (
-          <article key={font.family} className="card stack">
-            <div className="row between">
-              <div className="row grow">
-                <span className="font-name truncate">{font.family}</span>
-                {!font.certain && <span className="badge">{t('page_font_likely')}</span>}
-              </div>
-              <span className="muted small">{tp('page_uses_count', font.count)}</span>
+          <article key={font.family} className="scan-font">
+            <div className="row">
+              <span className="scan-font-name truncate" style={{ fontFamily: `"${font.family}", var(--pk-font)` }}>
+                {font.family}
+              </span>
+              {!font.certain && <span className="badge">{t('page_font_likely')}</span>}
+              <span className="faint small value scan-font-uses">{tp('page_uses_count', font.count)}</span>
             </div>
-            <div className="muted small">
-              {font.sourceLabel}
-              {font.link && (
-                <>
-                  {' · '}
-                  <a href={font.link} target="_blank" rel="noreferrer">
-                    {t('page_view_on_google_fonts')}
-                  </a>
-                </>
+            <div className="faint small">
+              {font.link ? (
+                <a href={font.link} target="_blank" rel="noreferrer">
+                  {font.sourceLabel}
+                </a>
+              ) : (
+                font.sourceLabel
               )}
             </div>
-            <div className="chips">
-              {font.weights.map((w) => (
-                <span key={`w${w}`} className="chip">
-                  {w}
-                </span>
-              ))}
-              {font.sizes.slice(0, 10).map((s) => (
-                <span key={`s${s}`} className="chip chip-quiet">
-                  {s}px
-                </span>
-              ))}
-              {font.sizes.length > 10 && <span className="chip chip-quiet">{tp('page_more_sizes', font.sizes.length - 10)}</span>}
-            </div>
+            <dl className="scan-font-facts">
+              <dt>{t('fonts_fact_weight')}</dt>
+              <dd className="value">{font.weights.join('  ')}</dd>
+              <dt>{t('fonts_fact_size')}</dt>
+              <dd>
+                <span className="value">{font.sizes.slice(0, 10).join('  ')} px</span>
+                {font.sizes.length > 10 && <span className="faint"> {tp('page_more_sizes', font.sizes.length - 10)}</span>}
+              </dd>
+            </dl>
           </article>
         ))}
         {result.fonts.length === 0 && <p className="muted small">{t('page_no_text_found')}</p>}

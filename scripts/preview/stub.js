@@ -47,6 +47,7 @@
       { hex: '#17794A', text: 5, background: 2, border: 0 },
       { hex: '#C2343F', text: 3, background: 1, border: 1 },
     ],
+    mainFont: (({ id, ts, ...info }) => info)(font('', 'Inter')),
     fonts: [
       {
         family: 'Inter',
@@ -87,7 +88,9 @@
       onMessage: { addListener: (fn) => messageListeners.push(fn), removeListener() {} },
       sendMessage: async (message) => {
         if (message.t === 'capture') return { ok: true, dataUrl: window.__capture() };
-        if (message.t === 'scan') return { ok: true, result: scan };
+        // ?noscan previews a page Pickit cannot read.
+        if (message.t === 'scan' && location.search.includes('noscan')) return { ok: false, reason: 'restricted' };
+        if (message.t === 'scan') return { ok: true, result: { ...scan, host: read().scanHost ?? scan.host, title: read().scanTitle ?? scan.title } };
         return { ok: true };
       },
     },

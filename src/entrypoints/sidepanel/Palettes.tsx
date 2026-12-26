@@ -60,8 +60,8 @@ function PaletteCard(props: {
   }
 
   return (
-    <article className="card palette-card stack">
-      <div className="section-head">
+    <article className="palette-item stack">
+      <div className="row">
         <div className="grow">
           <input
             className="input name-input"
@@ -128,7 +128,7 @@ function PaletteCard(props: {
         }}
       >
         <input
-          className="input mono grow"
+          className="input value grow"
           placeholder={t('palettes_add_placeholder')}
           aria-label={t('palettes_add_label')}
           aria-invalid={draft !== '' && !parsedDraft}
@@ -137,13 +137,13 @@ function PaletteCard(props: {
           onChange={(e) => setDraft(e.target.value)}
         />
         <button type="submit" className="btn" disabled={!parsedDraft}>
-          <Icon name="plus" /> {t('palettes_add_button')}
+          {t('palettes_add_button')}
         </button>
       </form>
 
       {palette.colors.length > 0 && (
         <div className="stack" style={{ gap: 8 }}>
-          <div className="mini-head">
+          <div className="row">
             <select
               className="select select-small"
               aria-label={t('palettes_export_format_label')}
@@ -156,13 +156,13 @@ function PaletteCard(props: {
                 </option>
               ))}
             </select>
-            <div className="row">
+            <div className="row export-actions">
               <button
                 type="button"
                 className="btn btn-small"
                 onClick={() => void copy(exportColors(palette.name, palette.colors, format), t('palettes_copied_export'))}
               >
-                <Icon name="copy" /> {t('palettes_copy_button')}
+                {t('palettes_copy_button')}
               </button>
               <button
                 type="button"
@@ -172,7 +172,7 @@ function PaletteCard(props: {
                   toast(t('palettes_downloaded_palette', palette.name));
                 }}
               >
-                <Icon name="download" /> {t('palettes_file_button')}
+                {t('palettes_file_button')}
               </button>
             </div>
           </div>
@@ -196,9 +196,9 @@ export function Palettes({ settings }: { settings: Settings }) {
   return (
     <div className="stack">
       <div className="section-title-row">
-        <h3>
+        <h2>
           {t('palettes_heading')} <span className="count">{palettes.length}</span>
-        </h3>
+        </h2>
         {palettes.length > 0 && (
           <select
             className="select select-small"
@@ -219,10 +219,9 @@ export function Palettes({ settings }: { settings: Settings }) {
 
       {loaded && palettes.length === 0 ? (
         <Empty
-          icon="palette"
           title={t('palettes_empty_title')}
           action={
-            <button type="button" className="btn btn-primary" style={{ marginTop: 8 }} onClick={create}>
+            <button type="button" className="btn btn-primary" onClick={create}>
               <Icon name="plus" /> {t('palettes_new_palette')}
             </button>
           }
@@ -235,9 +234,10 @@ export function Palettes({ settings }: { settings: Settings }) {
         </button>
       )}
 
-      {allColors.length > 0 && (
+      {/* Only useful once there is more than one palette to look across. */}
+      {palettes.length > 1 && allColors.length > 0 && (
         <section className="stack" style={{ gap: 8 }}>
-          <div className="mini-head">
+          <div className="section-title-row">
             <h3>{t('palettes_all_colours_heading')}</h3>
             <button
               type="button"
@@ -247,13 +247,15 @@ export function Palettes({ settings }: { settings: Settings }) {
                 toast(t('palettes_downloaded_all'));
               }}
             >
-              <Icon name="download" size={13} /> {t('palettes_export_all')}
+              {t('palettes_export_all')}
             </button>
           </div>
-          <ColorBar
-            colors={allColors.map((hex) => ({ hex, weight: 1 }))}
-            onSelect={(hex) => void copy(inDefaultFormat(hex, settings), t('palettes_copied_colour'))}
-          />
+          <div className="bleed">
+            <ColorBar
+              colors={allColors.map((hex) => ({ hex, weight: 1 }))}
+              onSelect={(hex) => void copy(inDefaultFormat(hex, settings), t('palettes_copied_colour'))}
+            />
+          </div>
         </section>
       )}
 

@@ -15,10 +15,10 @@ import {
   type ThemeSetting,
 } from '@/core/storage';
 import { SYNC_STATUS_KEY, type SyncStatus } from '@/core/sync-engine';
-import { Segmented, Switch, toast, Toaster } from '@/ui/components';
+import { Keys, Segmented, Switch, toast, Toaster } from '@/ui/components';
 import { useShortcuts, useStored, useTheme } from '@/ui/hooks';
-import { Icon, type IconName } from '@/ui/icons';
-import { CreatorCard, SponsorCard } from '@/ui/sponsor';
+import { Icon } from '@/ui/icons';
+import { CreatorCredit, SponsorCredit } from '@/ui/sponsor';
 
 // Labels are computed at render time so t() runs in the current UI language.
 const themes = (): { value: ThemeSetting; label: string }[] => [
@@ -27,9 +27,9 @@ const themes = (): { value: ThemeSetting; label: string }[] => [
   { value: 'system', label: t('settings_theme_system') },
 ];
 
-function Setting(props: { title: string; help: string; children: ReactNode; wide?: boolean }) {
+function Setting(props: { title: string; help: string; children: ReactNode }) {
   return (
-    <div className={props.wide ? 'setting setting-wide' : 'setting'}>
+    <div className="setting">
       <div className="grow setting-copy">
         <div className="setting-title">{props.title}</div>
         <div className="muted small">{props.help}</div>
@@ -39,39 +39,22 @@ function Setting(props: { title: string; help: string; children: ReactNode; wide
   );
 }
 
-function Section(props: { icon: IconName; title: string; description: string; delay?: number; children: ReactNode }) {
+/** The section's name and purpose on the left, its settings on the right. */
+function Section(props: { title: string; description: string; children: ReactNode }) {
   return (
-    <section className="settings-section fade-up" style={{ animationDelay: `${props.delay ?? 0}ms` }}>
-      <header className="section-head">
-        <div className="grow">
-          <h2 className="section-title">{props.title}</h2>
-          <p className="muted small section-desc">{props.description}</p>
-        </div>
-        <span className="section-glyph">
-          <Icon name={props.icon} size={17} />
-        </span>
+    <section className="settings-section">
+      <header>
+        <h2>{props.title}</h2>
+        <p className="muted">{props.description}</p>
       </header>
-      <div className="card settings-group">{props.children}</div>
+      <div>{props.children}</div>
     </section>
   );
 }
 
-function KeyChips({ value }: { value: string }) {
+function Shortcut({ value }: { value: string }) {
   if (!value) return <span className="muted small">{t('settings_shortcut_not_set')}</span>;
-  return (
-    <span className="key-chips" role="group" aria-label={t('settings_shortcut_label', value)}>
-      {value.split('+').map((key, index) => (
-        <span key={`${key}-${index}`} className="key-chip">
-          {index > 0 && (
-            <span className="key-plus" aria-hidden="true">
-              +
-            </span>
-          )}
-          <kbd>{key}</kbd>
-        </span>
-      ))}
-    </span>
-  );
+  return <Keys value={value} label={t('settings_shortcut_label', value)} />;
 }
 
 /** "3 colours, 1 font, 2 palettes" parts, each counted in the UI language. */
@@ -109,25 +92,14 @@ export function App() {
 
   return (
     <main className="options">
-      <header className="options-hero fade-up">
-        <div className="options-identity">
-          <span className="options-mark">
-            <img src="/icon/48.png" width="34" height="34" alt="" />
-          </span>
-          <div className="grow">
-            <p className="eyebrow options-eyebrow">{t('settings_eyebrow')}</p>
-            <h1>{t('settings_heading')}</h1>
-            <p className="muted small options-sub">{t('settings_intro')}</p>
-          </div>
-          <span className="badge version-badge">{t('settings_version_badge', browser.runtime.getManifest().version)}</span>
-        </div>
+      <header className="options-head">
+        <h1>{t('settings_heading')}</h1>
+        <p className="muted">{t('settings_version_badge', browser.runtime.getManifest().version)}</p>
       </header>
 
       <Section
-        icon="palette"
         title={t('settings_colours_title')}
         description={t('settings_colours_description')}
-        delay={80}
       >
         <Setting title={t('settings_default_format_title')} help={t('settings_default_format_help')}>
           <Segmented<ColorFormat>
@@ -165,58 +137,36 @@ export function App() {
       </Section>
 
       <Section
-        icon="contrast"
         title={t('settings_appearance_title')}
         description={t('settings_appearance_description')}
-        delay={140}
       >
-        <Setting title={t('settings_theme_title')} help={t('settings_theme_help')} wide>
-          <div className="theme-preview" aria-hidden="true">
+        <Setting title={t('settings_theme_title')} help={t('settings_theme_help')}>
+          <div className="themes" role="group" aria-label={t('settings_theme_title')}>
             {THEMES.map((theme) => (
-              <div
+              <button
                 key={theme.value}
-                className={`theme-tile${settings.theme === theme.value ? ' is-active' : ''}`}
-                data-theme={theme.value}
+                type="button"
+                className="theme"
+                aria-pressed={settings.theme === theme.value}
+                onClick={() => setSettings((s) => ({ ...s, theme: theme.value }))}
               >
-                <div className="theme-window">
-                  <div className="theme-window-bar">
-                    <span className="theme-dot" />
-                    <span className="theme-dot" />
-                    <span className="theme-dot" />
-                  </div>
-                  <span className="theme-line" />
-                  <span className="theme-line short" />
-                  <span className="theme-chip" />
-                </div>
-                <span className="theme-label">{theme.label}</span>
-                {settings.theme === theme.value && (
-                  <span className="theme-check">
-                    <Icon name="check" size={10} />
-                  </span>
-                )}
-              </div>
+                <span className="theme-sample" data-sample={theme.value} aria-hidden="true" />
+                {theme.label}
+              </button>
             ))}
           </div>
-          <Segmented<ThemeSetting>
-            label={t('settings_theme_title')}
-            value={settings.theme}
-            options={THEMES}
-            onChange={(theme) => setSettings((s) => ({ ...s, theme }))}
-          />
         </Setting>
       </Section>
 
       <Section
-        icon="zap"
         title={t('settings_shortcuts_title')}
         description={t('settings_shortcuts_description')}
-        delay={200}
       >
         <Setting title={t('settings_shortcut_pick_colour_title')} help={t('settings_shortcut_pick_colour_help')}>
-          <KeyChips value={shortcuts.color} />
+          <Shortcut value={shortcuts.color} />
         </Setting>
         <Setting title={t('settings_shortcut_inspect_font_title')} help={t('settings_shortcut_inspect_font_help')}>
-          <KeyChips value={shortcuts.font} />
+          <Shortcut value={shortcuts.font} />
         </Setting>
         <Setting
           title={t('settings_change_shortcuts_title')}
@@ -227,17 +177,14 @@ export function App() {
             className="btn"
             onClick={() => void browser.tabs.create({ url: 'chrome://extensions/shortcuts' })}
           >
-            <Icon name="external" size={14} />
             {t('settings_open_chrome_shortcuts')}
           </button>
         </Setting>
       </Section>
 
       <Section
-        icon="download"
         title={t('settings_backup_title')}
         description={t('settings_backup_description')}
-        delay={240}
       >
         <Setting title={t('settings_sync_title')} help={t('settings_sync_help')}>
           <Switch
@@ -268,7 +215,6 @@ export function App() {
               toast(t('settings_toast_backup_downloaded'));
             }}
           >
-            <Icon name="download" size={14} />
             {t('settings_export_button')}
           </button>
         </Setting>
@@ -293,7 +239,6 @@ export function App() {
             </div>
           ) : (
             <label className="btn">
-              <Icon name="plus" size={14} />
               {t('settings_restore_choose_file')}
               <input
                 type="file"
@@ -327,10 +272,8 @@ export function App() {
       </Section>
 
       <Section
-        icon="eye"
         title={t('settings_privacy_title')}
         description={t('settings_privacy_description')}
-        delay={300}
       >
         <Setting title={t('settings_clear_data_title')} help={t('settings_clear_data_help')}>
           {confirmClear ? (
@@ -352,21 +295,17 @@ export function App() {
             </div>
           ) : (
             <button type="button" className="btn btn-danger" onClick={() => setConfirmClear(true)}>
-              <Icon name="trash" size={14} />
               {t('settings_clear_data_button')}
             </button>
           )}
         </Setting>
-        <div className="banner privacy-note">
-          <Icon name="info" size={16} />
-          <div>{t('settings_privacy_note')}</div>
-        </div>
+        <p className="muted settings-note">{t('settings_privacy_note')}</p>
       </Section>
 
-      <div className="about-cards">
-        <CreatorCard />
-        <SponsorCard />
-      </div>
+      <footer className="options-foot">
+        <CreatorCredit />
+        <SponsorCredit />
+      </footer>
 
       <Toaster />
     </main>

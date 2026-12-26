@@ -56,15 +56,6 @@
   "fonts_remove": {
     "message": "Удалить"
   },
-  "fonts_eyebrow_library": {
-    "message": "Библиотека шрифтов"
-  },
-  "fonts_heading_recent": {
-    "message": "Недавно изученные"
-  },
-  "fonts_heading_saved": {
-    "message": "Сохранённые шрифты"
-  },
   "fonts_search_label": {
     "message": "Поиск шрифтов"
   },
@@ -119,14 +110,8 @@
   "fonts_saved_toast": {
     "message": "Сохранено в ваши шрифты"
   },
-  "page_loading_eyebrow": {
-    "message": "Сканирование"
-  },
   "page_loading_heading": {
     "message": "Читаем страницу"
-  },
-  "page_loading_badge": {
-    "message": "В работе"
   },
   "page_restricted_title": {
     "message": "Эту страницу нельзя просканировать"
@@ -161,20 +146,11 @@
   "page_style_guide_downloaded": {
     "message": "Гайд по стилю скачан"
   },
-  "page_current_eyebrow": {
-    "message": "Текущая страница"
-  },
   "page_this_page": {
     "message": "Эта страница"
   },
   "page_rescan": {
     "message": "Обновить"
-  },
-  "page_fingerprint_heading": {
-    "message": "Цветовой отпечаток"
-  },
-  "page_fingerprint_hint": {
-    "message": "Нажмите, чтобы скопировать"
   },
   "page_copied_colour": {
     "message": "Цвет скопирован"
@@ -187,9 +163,6 @@
   },
   "page_copied_css_variables": {
     "message": "CSS-переменные скопированы"
-  },
-  "page_palette_eyebrow": {
-    "message": "Извлечённая палитра"
   },
   "page_colours_heading_one": {
     "message": "Цвета · {0}"
@@ -239,9 +212,6 @@
   "page_uses_count_other": {
     "message": "{0}×"
   },
-  "page_type_eyebrow": {
-    "message": "Шрифтовая система"
-  },
   "page_typography_heading_one": {
     "message": "Типографика · {0}"
   },
@@ -256,9 +226,6 @@
   },
   "page_font_likely": {
     "message": "Вероятно"
-  },
-  "page_view_on_google_fonts": {
-    "message": "Открыть в Google Fonts"
   },
   "page_more_sizes_one": {
     "message": "+{0}"
@@ -424,15 +391,6 @@
   },
   "cmd_empty": {
     "message": "Нет доступных команд"
-  },
-  "cmd_footer_navigate": {
-    "message": "навигация"
-  },
-  "cmd_footer_run": {
-    "message": "запуск"
-  },
-  "cmd_footer_close": {
-    "message": "закрыть"
   },
   "styleguide_default_title": {
     "message": "Гайд по стилю"
@@ -950,9 +908,6 @@
   "contrast_swap": {
     "message": "Поменять текст и фон местами"
   },
-  "contrast_apca_use": {
-    "message": "APCA: {0}"
-  },
   "contrast_check_aa_body": {
     "message": "AA основной"
   },
@@ -1091,9 +1046,6 @@
   "popup_toast_copied_colour": {
     "message": "Цвет скопирован"
   },
-  "popup_open_workspace_label": {
-    "message": "Открыть рабочую панель"
-  },
   "popup_settings_label": {
     "message": "Настройки"
   },
@@ -1103,20 +1055,14 @@
   "popup_tool_pick_title": {
     "message": "Выбрать цвет"
   },
-  "popup_tool_pick_sub": {
-    "message": "Клик по пикселю"
-  },
   "popup_tool_font_title": {
     "message": "Узнать шрифт"
   },
-  "popup_tool_font_sub": {
-    "message": "Наведите на текст"
+  "page_default_note": {
+    "message": "Найдено на странице"
   },
   "popup_empty_colours": {
     "message": "Здесь появятся выбранные цвета - их можно скопировать в любом формате."
-  },
-  "popup_latest_colour_label": {
-    "message": "Последний цвет"
   },
   "popup_latest_copy_title": {
     "message": "Копировать в формате по умолчанию"
@@ -1178,17 +1124,11 @@
   "welcome_shortcut_label": {
     "message": "Сочетание клавиш {0}"
   },
-  "welcome_kicker": {
-    "message": "Добро пожаловать в Pickit"
-  },
   "welcome_title_lead": {
     "message": "Любой цвет. Любой шрифт."
   },
   "welcome_title_accent": {
     "message": "Прямо под рукой."
-  },
-  "welcome_lead": {
-    "message": "Три вещи, которые стоит знать, - и можно начинать."
   },
   "welcome_tip_pin": {
     "message": "Совет: нажмите значок пазла на панели Chrome и закрепите Pickit, чтобы он всегда был в одном клике."
@@ -1265,14 +1205,8 @@
   "settings_count_palettes_other": {
     "message": "{0} палитры"
   },
-  "settings_eyebrow": {
-    "message": "Параметры"
-  },
   "settings_heading": {
     "message": "Настройки Pickit"
-  },
-  "settings_intro": {
-    "message": "Настройте, как копируются цвета, как выглядит Pickit и что он запоминает."
   },
   "settings_version_badge": {
     "message": "Версия {0}"
@@ -1460,11 +1394,11 @@
   "sponsor_label": {
     "message": "Спонсор -"
   },
-  "sponsor_tagline": {
+  "sponsor_toolenhancer": {
     "message": "Бесплатные онлайн-инструменты для изображений, видео, аудио и PDF. Файлы остаются в вашем браузере."
   },
-  "sponsor_tagline_short": {
-    "message": "Бесплатные инструменты для изображений, PDF и не только"
+  "sponsor_calcdigit": {
+    "message": "Бесплатные онлайн-калькуляторы: финансы, здоровье, математика, конвертация и повседневные вопросы."
   },
   "sponsor_cta": {
     "message": "Открыть"
