@@ -27,13 +27,13 @@ SEE A PAGE'S STYLE AT A GLANCE
 
 PICK ANY COLOUR
 • A pixel-perfect loupe follows your cursor. Click to copy, Shift+click to pick several.
-• Copy as HEX, RGB, HSL or OKLCH, in your preferred format.
+• Copy in the colour format you prefer.
 • Spots the CSS variable (design token) behind a colour, like --brand-500.
 • Pick from anywhere on your screen, even outside Chrome.
 
 DETECT ANY FONT
-• Hover any text to see its family, size, weight, line height, letter spacing and colour.
-• Knows Google Fonts, Adobe Fonts and self-hosted fonts.
+• Hover any text to see its font, size, weight and spacing.
+• See where a font comes from, such as Google Fonts.
 • Pin the card to copy the CSS or save the font for later.
 
 A WORKSPACE IN THE SIDE PANEL
@@ -44,10 +44,10 @@ A WORKSPACE IN THE SIDE PANEL
 CONTRAST YOU CAN TRUST
 • WCAG 2 ratios and APCA (the WCAG 3 draft) side by side.
 • One-click fixes: the smallest change that passes AA or AAA.
-• Preview colours as seen with protanopia, deuteranopia, tritanopia and achromatopsia.
+• Preview how your colours look to people with colour blindness.
 
 PALETTES READY FOR YOUR CODE
-• Export as CSS variables, SCSS, Tailwind, design tokens (W3C format), JSON or SVG.
+• Export a palette as code, ready to paste into your project.
 • Optional sync of palettes and favourites across your Chrome profiles.
 • Backup and restore everything as one file.
 
@@ -56,7 +56,7 @@ PRIVATE BY DESIGN
 • Everything is stored in your browser. No account, no analytics, no server. If you turn on sync, Chrome syncs your palettes and favourites.
 
 AVAILABLE IN 10 LANGUAGES
-English, Deutsch, Español, Français, Português, Русский, العربية, 日本語, 简体中文 and हिन्दी.
+Pickit follows your browser's language.
 
 KEYBOARD SHORTCUTS
 • Alt+Shift+C: pick a colour
@@ -69,8 +69,8 @@ https://github.com/shoaibmarif/Pickit-Extension
 
 SPONSORS
 Pickit is sponsored by:
-• ToolEnhancer: free online tools for images, video, audio and PDFs that run right in your browser. https://toolenhancer.com
-• CalcDigit: free online calculators for finance, health, maths, conversions and everyday questions. https://calcdigit.com
+• ToolEnhancer: https://toolenhancer.com
+• CalcDigit: https://calcdigit.com
 The sponsor credits appear only on Pickit's own pages, never on websites you visit.
 
 Made by Shoaib Arif: https://shoaibarif.vercel.app/
@@ -121,6 +121,9 @@ Made by Shoaib Arif: https://shoaibarif.vercel.app/
 **Privacy policy URL:** `https://github.com/shoaibmarif/Pickit-Extension/blob/master/PRIVACY.md`
 
 ## Before you submit
+
+Keep the description and screenshot captions free of long lists (formats, fonts, languages, sponsor
+topics). Version 1.1.0 was rejected for "keyword spam" over a list of export formats.
 
 1. Bump `version` in `package.json` for every new upload.
 2. `npm run zip` and upload `.output/pickit-<version>-chrome.zip`.
