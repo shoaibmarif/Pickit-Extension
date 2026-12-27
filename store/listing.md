@@ -19,7 +19,11 @@ this folder; regenerate them with `npm run store` after changing the UI.
 **Description**
 
 ```
-Pickit is a colour picker and font detector for designers and front-end developers.
+Pickit is a colour picker and font detector for designers and front-end developers. Pick any colour, detect any font, check contrast and export palettes, without leaving the page.
+
+SEE A PAGE'S STYLE AT A GLANCE
+• Open Pickit and the page's main colour and font are already there, ready to copy.
+• Once you pick your own colour or font on a site, Pickit shows that instead.
 
 PICK ANY COLOUR
 • A pixel-perfect loupe follows your cursor. Click to copy, Shift+click to pick several.
@@ -48,14 +52,28 @@ PALETTES READY FOR YOUR CODE
 • Backup and restore everything as one file.
 
 PRIVATE BY DESIGN
-• Pickit only reads a page when you invoke it. It never watches what you browse.
-• Everything is stored in your browser. No account, no analytics, no server.
-• Available in English, Deutsch, Español, Français, Português, Русский, العربية, 日本語, 简体中文 and हिन्दी.
+• Pickit only reads a page when you open it or start a picker. It never watches what you browse.
+• Everything is stored in your browser. No account, no analytics, no server. If you turn on sync, Chrome syncs your palettes and favourites.
 
-Keyboard shortcuts: Alt+Shift+C picks a colour, Alt+Shift+F inspects a font.
+AVAILABLE IN 10 LANGUAGES
+English, Deutsch, Español, Français, Português, Русский, العربية, 日本語, 简体中文 and हिन्दी.
 
-Pickit is open source: https://github.com/shoaibmarif/Pickit-Extension
-Sponsored by ToolEnhancer (https://toolenhancer.com), free online tools for images, video, audio and PDFs, and CalcDigit (https://calcdigit.com), free online calculators. The sponsor credits appear only on Pickit's own pages, never on websites you visit.
+KEYBOARD SHORTCUTS
+• Alt+Shift+C: pick a colour
+• Alt+Shift+F: inspect a font
+• Alt+K: command menu in the popup and side panel
+
+OPEN SOURCE
+Pickit is free and open source under the MIT licence. Report bugs, suggest features or contribute on GitHub:
+https://github.com/shoaibmarif/Pickit-Extension
+
+SPONSORS
+Pickit is sponsored by:
+• ToolEnhancer: free online tools for images, video, audio and PDFs that run right in your browser. https://toolenhancer.com
+• CalcDigit: free online calculators for finance, health, maths, conversions and everyday questions. https://calcdigit.com
+The sponsor credits appear only on Pickit's own pages, never on websites you visit.
+
+Made by Shoaib Arif: https://shoaibarif.vercel.app/
 ```
 
 **Graphic assets**
